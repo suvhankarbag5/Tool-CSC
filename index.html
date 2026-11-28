@@ -1,0 +1,3179 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.0 HD কালার আধার কার্ড স্টুডিও | PDF + Auto-Crop + Rich Color PVC</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-main: 'Noto Sans Bengali', 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    body {
+      font-family: var(--font-main);
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .checker-bg {
+      background-color: #f1f5f9;
+      background-image:
+        linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+        linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+    }
+    .tricolor-bar {
+      background: linear-gradient(90deg, #ff9933 0%, #ff9933 33.3%, #ffffff 33.3%, #ffffff 66.6%, #138808 66.6%, #138808 100%);
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ea580c;
+      cursor: pointer;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    }
+    .compare-container {
+      position: relative;
+      user-select: none;
+      touch-action: none;
+      overflow: hidden;
+    }
+    .compare-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: #ffffff;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.55);
+      cursor: ew-resize;
+      z-index: 20;
+    }
+    .compare-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      background: #ea580c;
+      color: #ffffff;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #manualCropCanvas {
+      touch-action: none;
+      user-select: none;
+    }
+    #printMountRoot {
+      display: none;
+    }
+    @media print {
+      @page {
+        size: auto;
+        margin: 6mm;
+      }
+      html, body {
+        width: 100% !important;
+        height: auto !important;
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      body > *:not(#printMountRoot) {
+        display: none !important;
+      }
+      #printMountRoot {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        height: auto !important;
+        visibility: visible !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        text-align: center !important;
+      }
+      .print-sheet-a4 {
+        display: block !important;
+        width: 100% !important;
+        text-align: center !important;
+        padding-top: 8mm !important;
+      }
+      .print-sheet-4x6, .print-sheet-pvc {
+        display: block !important;
+        width: 100% !important;
+        text-align: center !important;
+        padding-top: 4mm !important;
+      }
+      .print-sheet-4x6 .print-card-cr80,
+      .print-sheet-pvc .print-card-cr80 {
+        display: block !important;
+        margin: 0 auto 6mm auto !important;
+      }
+      .print-card-cr80 {
+        display: inline-block !important;
+        width: 85.6mm !important;
+        height: 54mm !important;
+        margin: 3mm !important;
+        vertical-align: top !important;
+        border: 0.2mm solid #cbd5e1 !important;
+        border-radius: 2.5mm !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Tricolor Accent -->
+  <div class="h-1.5 w-full tricolor-bar"></div>
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 via-amber-500 to-green-600 p-0.5 shadow-sm shrink-0">
+          <div class="w-full h-full bg-white rounded-[10px] flex items-center justify-center">
+            <svg class="w-6 h-6 text-orange-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="4" width="20" height="16" rx="2.5"></rect>
+              <circle cx="8" cy="11" r="2.2"></circle>
+              <path d="M5.5 16.5c.6-1.5 1.7-2.2 2.5-2.2s1.9.7 2.5 2.2"></path>
+              <path d="M13.5 9.5h5M13.5 13h5M13.5 16.5h3.5"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 truncate">
+            2.0 HD কালার আধার কার্ড স্টুডিও
+          </h1>
+          <p class="text-xs text-slate-500 truncate">
+            PDF / ছবি আপলোড &bull; অটো-ক্রপ &bull; গাঢ় কালার 2.0 PVC প্রিন্ট
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btnPaymentSettings" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 active:scale-[0.98] transition cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>
+          </svg>
+          <span class="hidden sm:inline">পেমেন্ট</span>
+          <span id="hdrPayBadge" class="px-1.5 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-extrabold">₹2/পেজ</span>
+        </button>
+        <button id="btnLoadSample" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 active:scale-[0.98] transition cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6l2.1 2.1M5.6 18.4l2.1-2.1m8.6-8.6l2.1-2.1"/>
+          </svg>
+          <span>স্যাম্পল টেস্ট</span>
+        </button>
+        <button id="btnResetAll" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 active:scale-[0.98] transition cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+          </svg>
+          <span class="hidden sm:inline">রিসেট</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+    <!-- Left Column: Upload & Controls -->
+    <section class="lg:col-span-5 flex flex-col gap-4">
+
+      <!-- Side Selector Tabs (Front / Back) -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">১. PDF বা ছবি আপলোড (অটো-ক্রপ সহ)</span>
+          <span class="text-[11px] text-slate-400">Ctrl+V পেস্ট সাপোর্টেড</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 mb-4 bg-slate-100 p-1 rounded-xl">
+          <button id="tabFront" type="button"
+            class="py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer bg-white text-emerald-700 shadow-sm">
+            সামনের দিক (FRONT)
+            <span id="badgeFront" class="ml-1 inline-block w-2 h-2 rounded-full bg-slate-300"></span>
+          </button>
+          <button id="tabBack" type="button"
+            class="py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:text-slate-900">
+            পিছনের দিক (BACK)
+            <span id="badgeBack" class="ml-1 inline-block w-2 h-2 rounded-full bg-slate-300"></span>
+          </button>
+        </div>
+
+        <!-- Dropzone with native full-coverage label + input (Supports Image AND PDF!) -->
+        <label id="dropZone"
+          class="relative flex flex-col items-center justify-center border-2 border-dashed border-slate-300 hover:border-orange-400 bg-slate-50 hover:bg-orange-50/40 rounded-xl p-5 text-center cursor-pointer transition group">
+          <input id="fileInput" type="file" accept="image/*,.pdf,application/pdf" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+          <div class="w-12 h-12 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center mb-2.5 group-hover:scale-105 transition">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+          </div>
+          <p class="text-sm font-bold text-slate-800" id="uploadTitle">আধার PDF বা সাদা-কালো ছবি আপলোড করুন</p>
+          <p class="text-xs text-slate-500 mt-1">PDF (পাসওয়ার্ড সহ/ছাড়া), JPG, PNG, WebP অথবা Ctrl+V পেস্ট</p>
+        </label>
+
+        <!-- Quick Rotate, Auto-Crop & Manual Crop Toolbar -->
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="btnRotateLeft" type="button" title="বামে ঘোরান"
+              class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 2v6h6M2.66 15.57a10 10 0 1 0 .57-8.38"/></svg>
+              <span>-90°</span>
+            </button>
+            <button id="btnRotateRight" type="button" title="ডানে ঘোরান"
+              class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38"/></svg>
+              <span>+90°</span>
+            </button>
+            <button id="btnAutoTrim" type="button" title="সাদা মার্জিন অটো-ক্রপ"
+              class="px-2.5 py-1.5 rounded-lg border border-orange-400 bg-orange-50 text-orange-700 text-xs font-bold cursor-pointer transition">
+              ✂️ অটো ক্রপ: ON
+            </button>
+            <button id="btnManualCrop" type="button" title="নিজের হাতে ড্র্যাগ করে ম্যানুয়াল ক্রপ করুন"
+              class="px-2.5 py-1.5 rounded-lg border border-indigo-300 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold cursor-pointer transition">
+              📐 ম্যানুয়াল ক্রপ
+            </button>
+          </div>
+          <span id="dimInfo" class="text-[11px] font-medium text-slate-400">CR80 (85.6 × 54 mm)</span>
+        </div>
+      </div>
+
+      <!-- ONE-CLICK CONVERT CTA -->
+      <div class="bg-gradient-to-r from-orange-500 via-amber-500 to-green-600 p-[2px] rounded-2xl shadow-md">
+        <div class="bg-white rounded-[14px] p-4 space-y-2.5">
+          <button id="btnOneClickColor" type="button"
+            class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-orange-600 to-amber-500 hover:from-orange-700 hover:to-amber-600 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-orange-500/25 active:scale-[0.99] transition flex items-center justify-center gap-2.5 cursor-pointer">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/>
+            </svg>
+            <span>এক ক্লিকে 2.0 HD কালার আধার বানান</span>
+          </button>
+
+          <div class="flex flex-col gap-1.5 text-xs pt-1">
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none font-semibold text-slate-700">
+              <input id="chkTricolorBg" type="checkbox" checked class="w-4 h-4 accent-orange-600 rounded cursor-pointer" />
+              <span>গাঢ় তিরঙ্গা ব্যাকগ্রাউন্ড ও ওয়াটারমার্ক (2.0 PVC লুক)</span>
+            </label>
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none font-semibold text-slate-700">
+              <input id="chkHdOverlay" type="checkbox" checked class="w-4 h-4 accent-orange-600 rounded cursor-pointer" />
+              <span>HD কালার হেডার লোগো ও লাল বর্ডার লাইন</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Presets & Fine-Tune Controls -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">২. কালার প্রিসেট ও ফাইন-টিউন</span>
+          <button id="btnResetSliders" type="button" class="text-xs font-semibold text-orange-600 hover:underline cursor-pointer">
+            ডিফল্ট মান
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" data-preset="standard"
+            class="preset-btn py-2 px-2 rounded-xl border-2 border-orange-500 bg-orange-50 text-orange-700 text-xs font-bold cursor-pointer transition">
+            গাঢ় HD কালার
+          </button>
+          <button type="button" data-preset="vivid"
+            class="preset-btn py-2 px-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold cursor-pointer transition">
+            সুপার ভিভিড
+          </button>
+          <button type="button" data-preset="soft"
+            class="preset-btn py-2 px-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold cursor-pointer transition">
+            নরমাল কালার
+          </button>
+        </div>
+
+        <div class="space-y-3 pt-1">
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+              <span>কাগজ পরিষ্কার করা (Xerox Cleanup)</span>
+              <span id="valWhiteness" class="text-orange-600">80%</span>
+            </div>
+            <input id="rngWhiteness" type="range" min="0" max="100" value="80" class="w-full" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+              <span>লেখা ও QR গাঢ় করা (Sharpness)</span>
+              <span id="valSharpness" class="text-orange-600">75%</span>
+            </div>
+            <input id="rngSharpness" type="range" min="0" max="100" value="75" class="w-full" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+              <span>ছবির স্কিন-টোন (Photo Color)</span>
+              <span id="valSkinTone" class="text-orange-600">86%</span>
+            </div>
+            <input id="rngSkinTone" type="range" min="0" max="100" value="86" class="w-full" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+              <span>তিরঙ্গা ও রঙের গভীরতা (Color Depth)</span>
+              <span id="valVibrancy" class="text-orange-600">92%</span>
+            </div>
+            <input id="rngVibrancy" type="range" min="0" max="100" value="92" class="w-full" />
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Right Column: Live Preview & Print/Download -->
+    <section class="lg:col-span-7 flex flex-col gap-4">
+
+      <!-- Preview Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">লাইভ প্রিভিউ</span>
+            <span id="statusBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">
+              অপেক্ষমাণ
+            </span>
+          </div>
+
+          <!-- View Mode Toggle -->
+          <div class="inline-flex rounded-lg bg-slate-100 p-0.5 text-xs font-semibold">
+            <button id="viewSlider" type="button"
+              class="px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-sm cursor-pointer">
+              স্লাইডার তুলনা
+            </button>
+            <button id="viewColorOnly" type="button"
+              class="px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 cursor-pointer">
+              শুধু কালার
+            </button>
+            <button id="viewBothCards" type="button"
+              class="px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 cursor-pointer">
+              Front + Back
+            </button>
+            <button id="viewSideBySide" type="button"
+              class="px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 cursor-pointer">
+              আগে / পরে
+            </button>
+          </div>
+        </div>
+
+        <!-- Preview Stage -->
+        <div id="previewStage" class="checker-bg rounded-xl border border-slate-200 p-3 sm:p-5 flex items-center justify-center min-h-[260px] sm:min-h-[340px]">
+
+          <!-- Empty State -->
+          <div id="emptyPreview" class="text-center max-w-sm py-8">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-center mb-3 text-slate-400">
+              <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <circle cx="8.5" cy="11.5" r="2"/>
+                <path d="M13 10h5M13 14h4"/>
+              </svg>
+            </div>
+            <p class="text-sm font-bold text-slate-700">এখনও কোনো আধার কার্ড লোড করা হয়নি</p>
+            <p class="text-xs text-slate-500 mt-1 mb-4">
+              বাম দিক থেকে আধার PDF বা ছবি আপলোড করুন অথবা নিচের বাটনে ক্লিক করে স্যাম্পল দিয়ে টেস্ট করুন।
+            </p>
+            <button id="btnEmptySample" type="button"
+              class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold shadow-sm cursor-pointer">
+              স্যাম্পল সাদা-কালো আধার লোড করুন
+            </button>
+          </div>
+
+          <!-- Slider / Single Color Comparison Mode -->
+          <div id="compareBox" class="hidden compare-container w-full max-w-[560px] aspect-[85.6/54] rounded-xl shadow-lg bg-white border border-slate-300">
+            <canvas id="canvasColor" class="w-full h-full block rounded-xl"></canvas>
+            <div id="beforeOverlay" class="absolute inset-0 overflow-hidden" style="clip-path: inset(0 50% 0 0);">
+              <canvas id="canvasOriginal" class="w-full h-full block rounded-xl"></canvas>
+            </div>
+            <span id="lblBefore" class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-slate-900/75 text-white text-[10px] font-bold pointer-events-none">
+              সাদা-কালো (Before)
+            </span>
+            <span id="lblAfter" class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-orange-600/90 text-white text-[10px] font-bold pointer-events-none">
+              2.0 HD কালার (After)
+            </span>
+            <div id="compareHandle" class="compare-handle" style="left: 50%;">
+              <div class="compare-knob">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M9 18l-6-6 6-6M15 6l6 6-6 6"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Both Front & Back Preview (Like Demo Card!) -->
+          <div id="bothCardsBox" class="hidden w-full bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="relative rounded-xl overflow-hidden shadow-md border border-slate-200">
+                <span class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded bg-emerald-500 text-white text-[10px] font-extrabold tracking-wide shadow">FRONT</span>
+                <img id="imgBothFront" alt="Front Color Aadhaar" class="w-full aspect-[85.6/54] object-fill block bg-slate-50" />
+              </div>
+              <div class="relative rounded-xl overflow-hidden shadow-md border border-slate-200">
+                <span class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded bg-indigo-500 text-white text-[10px] font-extrabold tracking-wide shadow">BACK</span>
+                <img id="imgBothBack" alt="Back Color Aadhaar" class="w-full aspect-[85.6/54] object-fill block bg-slate-50" />
+              </div>
+            </div>
+            <div class="text-center mt-3">
+              <p class="text-xs sm:text-sm font-extrabold text-slate-800">2.0 HD Color PVC Card (Front &amp; Back)</p>
+              <p class="text-[11px] text-slate-500">CR80 Size (85.6 × 54 mm) &bull; 300/600 DPI HD Print Ready</p>
+            </div>
+          </div>
+
+          <!-- Before / After Side-by-Side Mode -->
+          <div id="sideBySideBox" class="hidden w-full grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-white p-2 rounded-xl border border-slate-200 shadow-sm">
+              <p class="text-[11px] font-bold text-slate-500 mb-1.5 text-center">আসল (সাদা-কালো)</p>
+              <img id="imgSideOriginal" alt="Original B&amp;W" class="w-full aspect-[85.6/54] object-fill rounded-lg border border-slate-100" />
+            </div>
+            <div class="bg-white p-2 rounded-xl border border-orange-200 shadow-sm">
+              <p class="text-[11px] font-bold text-orange-600 mb-1.5 text-center">2.0 HD কালার (After)</p>
+              <img id="imgSideColor" alt="Colorized Aadhaar" class="w-full aspect-[85.6/54] object-fill rounded-lg border border-orange-100" />
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Export & Print Actions -->
+        <div class="pt-2 border-t border-slate-100 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">৩. প্রিন্ট ও HD ডাউনলোড</span>
+            <div class="flex items-center gap-2">
+              <label for="selPrintLayout" class="text-[11px] font-semibold text-slate-600">প্রিন্ট লেআউট:</label>
+              <select id="selPrintLayout" class="text-xs font-bold bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1 text-slate-800 cursor-pointer">
+                <option value="a4">A4 পেজ (Front + Back পাশাপাশি)</option>
+                <option value="4x6">4×6 ল্যামিনেশন শিট (উপরে-নিচে)</option>
+                <option value="pvc">PVC ট্রে (Epson L8050 / 85.6×54mm)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Payment Mode Status Strip -->
+          <div id="payStatusStrip" class="rounded-xl border border-amber-200 bg-amber-50/80 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+              <span id="payStripIcon" class="text-sm">💳</span>
+              <span id="payStripText" class="font-bold text-amber-900 truncate">পেমেন্ট মোড চালু &bull; চার্জ: ₹2 / পেজ</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span id="payLockBadge" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-200/80 text-amber-900">পেমেন্ট বাকি</span>
+              <button id="btnQuickOpenPaySettings" type="button" class="text-[11px] font-bold text-orange-700 hover:underline cursor-pointer">রেট বদলান</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            <button id="btnDownloadPng" type="button"
+              class="py-2.5 px-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition active:scale-[0.98]">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>PNG</span>
+            </button>
+
+            <button id="btnDownloadJpg" type="button"
+              class="py-2.5 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition active:scale-[0.98]">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
+              </svg>
+              <span>JPG</span>
+            </button>
+
+            <button id="btnDownloadBoth" type="button"
+              class="py-2.5 px-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition active:scale-[0.98]">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="6" width="9" height="12" rx="1.5"/><rect x="13" y="6" width="9" height="12" rx="1.5"/>
+              </svg>
+              <span>Front+Back</span>
+            </button>
+
+            <button id="btnDownloadPdf" type="button"
+              class="py-2.5 px-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition active:scale-[0.98]">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+              </svg>
+              <span>PDF সেভ</span>
+            </button>
+
+            <button id="btnPrintNow" type="button"
+              class="col-span-2 sm:col-span-1 py-2.5 px-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition active:scale-[0.98] shadow-sm">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>
+              </svg>
+              <span>প্রিন্ট করুন</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Info Strip -->
+      <div class="bg-blue-50/80 border border-blue-200 rounded-2xl p-3.5 flex items-start gap-3 text-xs text-blue-900">
+        <svg class="w-5 h-5 text-blue-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+        </svg>
+        <div>
+          <p class="font-bold">অটো-ক্রপ + e-Aadhaar PDF সাপোর্ট</p>
+          <p class="text-blue-800/90 mt-0.5">
+            e-Aadhaar PDF আপলোড করলে পাসওয়ার্ড (যেমন নামের প্রথম ৪ অক্ষর + জন্ম সাল) দিয়ে আনলক করুন—অ্যাপটি নিজেই <strong>Front ও Back অটো-ক্রপ</strong> করে গাঢ় কালার বানিয়ে দেবে। প্রিন্টের সময় <em>Background graphics</em> অন রাখবেন।
+          </p>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Manual Crop Modal -->
+  <div id="manualCropModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-3xl w-full p-4 sm:p-5 shadow-2xl border border-slate-200 flex flex-col gap-3 max-h-[94vh]">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-1.5">
+            <span>📐 ম্যানুয়াল ক্রপ (Manual Crop)</span>
+            <span id="manualCropSideTag" class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700 text-[11px] font-extrabold">FRONT</span>
+          </h3>
+          <p class="text-xs text-slate-500 mt-0.5">চার কোণা বা বক্স ধরে ড্র্যাগ করে আধার কার্ডের অংশটি ঠিকমতো সিলেক্ট করুন।</p>
+        </div>
+        <button id="btnCloseManualCrop" type="button" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center cursor-pointer">&times;</button>
+      </div>
+
+      <div id="manualCropStage" class="checker-bg rounded-xl border border-slate-300 p-2 flex items-center justify-center overflow-hidden min-h-[260px] max-h-[62vh]">
+        <canvas id="manualCropCanvas" class="max-w-full max-h-[58vh] block rounded-lg shadow-sm cursor-crosshair"></canvas>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <div class="flex items-center gap-2">
+          <button id="btnManualCropFull" type="button"
+            class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
+            পুরো ছবি সিলেক্ট (Full)
+          </button>
+          <button id="btnManualCropReset" type="button"
+            class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold cursor-pointer">
+            ক্রপ রিসেট করুন
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btnCancelManualCrop" type="button"
+            class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
+            বাতিল
+          </button>
+          <button id="btnApplyManualCrop" type="button"
+            class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm cursor-pointer">
+            ✅ ক্রপ সেভ করুন
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-page PDF Password Modal -->
+  <div id="pdfPassModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200">
+      <h3 class="text-base font-extrabold text-slate-900">PDF পাসওয়ার্ড দিন</h3>
+      <p id="pdfPassHint" class="text-xs text-slate-500 mt-1">
+        e-Aadhaar PDF হলে নামের প্রথম ৪টি বড় হাতের অক্ষর এবং জন্ম সাল লিখুন (যেমন: RAJU1995)।
+      </p>
+      <input id="inpPdfPass" type="password" placeholder="PDF পাসওয়ার্ড লিখুন..."
+        class="mt-3 w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-orange-500 focus:outline-none text-sm font-semibold" />
+      <p id="pdfPassError" class="hidden text-xs text-rose-600 font-semibold mt-1.5"></p>
+      <div class="mt-4 flex justify-end gap-2">
+        <button id="btnCancelPdfPass" type="button"
+          class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
+          বাতিল
+        </button>
+        <button id="btnSubmitPdfPass" type="button"
+          class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold cursor-pointer">
+          আনলক করুন
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Checkout Modal -->
+  <div id="paymentModal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-orange-100 text-orange-700 text-[10px] font-extrabold uppercase tracking-wider">
+            💳 পেমেন্ট মোড
+          </span>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">ডাউনলোড / প্রিন্ট পেমেন্ট</h3>
+        </div>
+        <button id="btnClosePayModal" type="button" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center cursor-pointer">&times;</button>
+      </div>
+
+      <!-- Bill Summary -->
+      <div class="mt-3 rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-1.5 text-xs">
+        <div class="flex justify-between text-slate-600">
+          <span>কাজের ধরন:</span>
+          <span id="payModalActionLabel" class="font-bold text-slate-900">PDF সেভ</span>
+        </div>
+        <div class="flex justify-between text-slate-600">
+          <span>হিসাব (পেজ × রেট):</span>
+          <span id="payModalBreakdown" class="font-semibold text-slate-800">২ পেজ × ₹2</span>
+        </div>
+        <div class="pt-1.5 border-t border-slate-200 flex justify-between items-center">
+          <span class="font-extrabold text-slate-800 text-sm">মোট দেয় টাকা:</span>
+          <span id="payModalTotal" class="text-xl font-extrabold text-emerald-700">₹4</span>
+        </div>
+      </div>
+
+      <!-- QR Code & UPI Box -->
+      <div class="mt-3.5 rounded-xl border border-emerald-200 bg-emerald-50/40 p-3.5 text-center">
+        <p id="payModalShopName" class="text-xs font-extrabold text-slate-800">CSC Tools Suvhankar Ss</p>
+        <div class="mt-2 flex justify-center">
+          <div class="bg-white p-2 rounded-xl border border-slate-200 shadow-xs inline-block">
+            <canvas id="upiQrCanvas" width="168" height="168" class="block w-[160px] h-[160px]"></canvas>
+            <img id="customQrPreviewImg" alt="Payment QR" class="hidden w-[160px] h-[160px] object-contain rounded-lg" />
+          </div>
+        </div>
+        <div class="mt-2 flex items-center justify-center gap-1.5 text-xs">
+          <span class="text-slate-600">UPI ID:</span>
+          <code id="payModalUpiText" class="px-2 py-0.5 rounded bg-white border border-slate-200 font-bold text-slate-800">সেট করা নেই</code>
+          <button id="btnCopyUpi" type="button" class="px-2 py-0.5 rounded bg-slate-800 text-white text-[10px] font-bold hover:bg-slate-700 cursor-pointer">কপি</button>
+        </div>
+        <p id="payModalUpiHint" class="hidden text-[11px] text-amber-700 font-semibold mt-1">
+          * সেটিংস থেকে আপনার আসল UPI ID বা QR কোড সেট করুন (এখন ডেমো প্রিভিউ চলছে)
+        </p>
+
+        <a id="btnOpenUpiApp" href="#"
+          class="mt-3 w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm transition">
+          <span>📱 UPI অ্যাপ (PhonePe / GPay / Paytm) দিয়ে পেমেন্ট করুন</span>
+        </a>
+      </div>
+
+      <!-- Confirm -->
+      <div class="mt-3.5 space-y-2.5">
+        <label class="flex items-center gap-2 px-3 py-2 rounded-xl bg-orange-50 border border-orange-200 cursor-pointer text-xs font-bold text-orange-900">
+          <input id="chkAutoPrintAfterPay" type="checkbox" checked class="w-4 h-4 accent-orange-600 cursor-pointer" />
+          <span>🖨️ পেমেন্ট করলেই অটোমেটিক প্রিন্ট অপশন খুলবে</span>
+        </label>
+        <button id="btnConfirmPayment" type="button"
+          class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-700 hover:to-green-700 text-white text-sm font-extrabold shadow-md active:scale-[0.99] transition cursor-pointer">
+          ✅ পেমেন্ট সম্পন্ন — আনলক করুন
+        </button>
+
+        <div class="flex items-center justify-between pt-1">
+          <button id="btnCancelPayModal" type="button" class="text-xs font-semibold text-slate-500 hover:text-slate-800 cursor-pointer">
+            বাতিল করুন
+          </button>
+          <button id="btnOpenSettingsFromPay" type="button" class="text-xs font-bold text-orange-600 hover:underline cursor-pointer">
+            ⚙️ রেট / সেটিংস বদলান
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Settings Modal -->
+  <div id="paymentSettingsModal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">💳 পেমেন্ট মোড সেটিংস</h3>
+          <p class="text-[11px] text-slate-500">নিজে থেকে পার পেজ চার্জ (₹2, ₹3 বা যেকোনো টাকা) সেট করুন</p>
+        </div>
+        <button id="btnCloseSettingsModal" type="button" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center cursor-pointer">&times;</button>
+      </div>
+
+      <!-- Optional Admin PIN Gate -->
+      <div id="adminPinGate" class="hidden py-5 space-y-3">
+        <p class="text-xs font-bold text-slate-700">সেটিংস খুলতে অ্যাডমিন পিন দিন:</p>
+        <input id="inpAdminPinCheck" type="password" placeholder="অ্যাডমিন পিন লিখুন..."
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-orange-500 focus:outline-none text-sm font-bold" />
+        <p id="adminPinError" class="hidden text-xs text-rose-600 font-semibold"></p>
+        <button id="btnUnlockAdminPin" type="button"
+          class="w-full py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold cursor-pointer">
+          আনলক করুন
+        </button>
+      </div>
+
+      <!-- Settings Body -->
+      <div id="adminSettingsBody" class="mt-4 space-y-4 text-xs">
+        <!-- Enable/Disable Switch -->
+        <label class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+          <div>
+            <p class="font-extrabold text-slate-800 text-sm">পেমেন্ট মোড চালু রাখুন</p>
+            <p class="text-[11px] text-slate-500">বন্ধ করলে ডাউনলোড ও প্রিন্ট সম্পূর্ণ ফ্রি হবে</p>
+          </div>
+          <input id="chkPayEnabled" type="checkbox" checked class="w-5 h-5 accent-emerald-600 cursor-pointer" />
+        </label>
+
+        <!-- Per Page Charge -->
+        <div class="space-y-2">
+          <label for="inpPayRate" class="block font-extrabold text-slate-800">পার পেজ / কার্ড চার্জ (₹ টাকা):</label>
+          <div class="grid grid-cols-5 gap-1.5">
+            <button type="button" data-rate="1" class="quick-rate-btn py-2 rounded-lg border border-slate-200 bg-white hover:bg-orange-50 font-extrabold text-slate-700 cursor-pointer">₹1</button>
+            <button type="button" data-rate="2" class="quick-rate-btn py-2 rounded-lg border-2 border-orange-500 bg-orange-50 font-extrabold text-orange-700 cursor-pointer">₹2</button>
+            <button type="button" data-rate="3" class="quick-rate-btn py-2 rounded-lg border border-slate-200 bg-white hover:bg-orange-50 font-extrabold text-slate-700 cursor-pointer">₹3</button>
+            <button type="button" data-rate="5" class="quick-rate-btn py-2 rounded-lg border border-slate-200 bg-white hover:bg-orange-50 font-extrabold text-slate-700 cursor-pointer">₹5</button>
+            <button type="button" data-rate="10" class="quick-rate-btn py-2 rounded-lg border border-slate-200 bg-white hover:bg-orange-50 font-extrabold text-slate-700 cursor-pointer">₹10</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-2 rounded-xl bg-slate-100 font-extrabold text-slate-700">₹</span>
+            <input id="inpPayRate" type="number" min="0" step="0.5" value="2"
+              class="flex-1 px-3 py-2 rounded-xl border border-slate-300 focus:border-orange-500 focus:outline-none text-sm font-extrabold text-slate-900" />
+          </div>
+        </div>
+
+        <!-- Billing Rule -->
+        <div class="space-y-1.5">
+          <label class="block font-extrabold text-slate-800">চার্জ হিসাবের নিয়ম:</label>
+          <select id="selPayRule" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold text-slate-800 cursor-pointer">
+            <option value="per_page">পার পেজ / দিক অনুযায়ী (১ দিক = ১×, Front+Back = ২×)</option>
+            <option value="per_job">প্রতি ডাউনলোড / প্রিন্ট ফিক্সড (Front+Back হলেও ১× চার্জ)</option>
+          </select>
+        </div>
+
+        <!-- Shop Name & UPI ID -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="inpPayShopName" class="block font-bold text-slate-700 mb-1">দোকান / পোর্টালের নাম:</label>
+            <input id="inpPayShopName" type="text" placeholder="CSC Tools Suvhankar Ss"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-orange-500 focus:outline-none font-semibold" />
+          </div>
+          <div>
+            <label for="inpPayUpiId" class="block font-bold text-slate-700 mb-1">আপনার UPI ID:</label>
+            <input id="inpPayUpiId" type="text" placeholder="yourname@ybl"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-orange-500 focus:outline-none font-semibold" />
+          </div>
+        </div>
+
+        <!-- Custom QR Upload -->
+        <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-slate-700">কাস্টম QR ছবি (ঐচ্ছিক):</span>
+            <button id="btnRemoveCustomQr" type="button" class="hidden text-[11px] font-bold text-rose-600 hover:underline cursor-pointer">QR মুছুন</button>
+          </div>
+          <p class="text-[11px] text-slate-500">UPI ID দিলে অটো QR তৈরি হবে। চাইলে নিজের PhonePe/GPay QR ছবিও আপলোড করতে পারেন।</p>
+          <input id="inpCustomQrFile" type="file" accept="image/*" class="block w-full text-[11px] text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-orange-100 file:text-orange-700 file:font-bold cursor-pointer" />
+        </div>
+
+        <!-- Admin PIN -->
+        <div class="space-y-2.5">
+          <div>
+            <label for="inpAdminPinSet" class="block font-bold text-slate-700 mb-1">অ্যাডমিন পিন (ঐচ্ছিক — ফাঁকা রাখলে পিন ছাড়াই খুলবে):</label>
+            <input id="inpAdminPinSet" type="password" maxlength="8" placeholder="যেমন: 1234 (খালি রাখলে আনলক)"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-orange-500 focus:outline-none font-semibold" />
+          </div>
+        </div>
+
+        <!-- Daily Payment Summary -->
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-2">
+          <div>
+            <p class="font-extrabold text-emerald-900">মোট সংগ্রহ ও হিসাব</p>
+            <p id="payStatsSummary" class="text-[11px] text-emerald-800 font-semibold">মোট পেমেন্ট: ০টি &bull; মোট আয়: ₹0</p>
+          </div>
+          <button id="btnClearPayHistory" type="button" class="px-2.5 py-1.5 rounded-lg bg-white border border-emerald-300 text-[11px] font-bold text-emerald-800 hover:bg-emerald-100 cursor-pointer">
+            হিসাব মুছুন
+          </button>
+        </div>
+
+        <!-- Save Button -->
+        <div class="flex gap-2 pt-1">
+          <button id="btnSavePaySettings" type="button"
+            class="flex-1 py-2.5 px-4 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-sm font-extrabold shadow-sm cursor-pointer">
+            সেটিংস সেভ করুন
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200">
+    <div id="toastInner" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-xl flex items-center gap-2">
+      <span id="toastText"></span>
+    </div>
+  </div>
+
+  <!-- Dedicated Print Root -->
+  <div id="printMountRoot"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // CR80 300 DPI standard dimensions: 85.6mm x 54mm -> 1012 x 638 px
+      const CR80_W = 1012;
+      const CR80_H = 638;
+
+      const state = {
+        activeSide: 'front', // 'front' | 'back'
+        viewMode: 'slider',  // 'slider' | 'color' | 'both' | 'sidebyside'
+        sliderPct: 50,
+        tricolorBg: true,
+        hdOverlay: true,
+        printLayout: 'a4',
+        sides: {
+          front: {
+            rawImg: null,
+            rotation: 0,
+            autoTrim: true,
+            manualCrop: null, // { x, y, w, h } normalized 0..1 on rotated image
+            isColorized: false,
+            originalCanvas: null,
+            colorCanvas: null
+          },
+          back: {
+            rawImg: null,
+            rotation: 0,
+            autoTrim: true,
+            manualCrop: null,
+            isColorized: false,
+            originalCanvas: null,
+            colorCanvas: null
+          }
+        },
+        settings: {
+          whiteness: 80,
+          sharpness: 75,
+          skinTone: 86,
+          vibrancy: 92
+        }
+      };
+
+      const PRESETS = {
+        standard: { whiteness: 80, sharpness: 75, skinTone: 86, vibrancy: 92 },
+        vivid:    { whiteness: 86, sharpness: 82, skinTone: 92, vibrancy: 100 },
+        soft:     { whiteness: 68, sharpness: 62, skinTone: 70, vibrancy: 72 }
+      };
+
+      const el = {
+        tabFront: document.getElementById('tabFront'),
+        tabBack: document.getElementById('tabBack'),
+        badgeFront: document.getElementById('badgeFront'),
+        badgeBack: document.getElementById('badgeBack'),
+        dropZone: document.getElementById('dropZone'),
+        fileInput: document.getElementById('fileInput'),
+        uploadTitle: document.getElementById('uploadTitle'),
+        btnLoadSample: document.getElementById('btnLoadSample'),
+        btnEmptySample: document.getElementById('btnEmptySample'),
+        btnResetAll: document.getElementById('btnResetAll'),
+        btnRotateLeft: document.getElementById('btnRotateLeft'),
+        btnRotateRight: document.getElementById('btnRotateRight'),
+        btnAutoTrim: document.getElementById('btnAutoTrim'),
+        btnManualCrop: document.getElementById('btnManualCrop'),
+        btnOneClickColor: document.getElementById('btnOneClickColor'),
+        chkTricolorBg: document.getElementById('chkTricolorBg'),
+        chkHdOverlay: document.getElementById('chkHdOverlay'),
+        btnResetSliders: document.getElementById('btnResetSliders'),
+        rngWhiteness: document.getElementById('rngWhiteness'),
+        rngSharpness: document.getElementById('rngSharpness'),
+        rngSkinTone: document.getElementById('rngSkinTone'),
+        rngVibrancy: document.getElementById('rngVibrancy'),
+        valWhiteness: document.getElementById('valWhiteness'),
+        valSharpness: document.getElementById('valSharpness'),
+        valSkinTone: document.getElementById('valSkinTone'),
+        valVibrancy: document.getElementById('valVibrancy'),
+        statusBadge: document.getElementById('statusBadge'),
+        viewSlider: document.getElementById('viewSlider'),
+        viewColorOnly: document.getElementById('viewColorOnly'),
+        viewBothCards: document.getElementById('viewBothCards'),
+        viewSideBySide: document.getElementById('viewSideBySide'),
+        emptyPreview: document.getElementById('emptyPreview'),
+        compareBox: document.getElementById('compareBox'),
+        bothCardsBox: document.getElementById('bothCardsBox'),
+        sideBySideBox: document.getElementById('sideBySideBox'),
+        canvasOriginal: document.getElementById('canvasOriginal'),
+        canvasColor: document.getElementById('canvasColor'),
+        beforeOverlay: document.getElementById('beforeOverlay'),
+        compareHandle: document.getElementById('compareHandle'),
+        lblBefore: document.getElementById('lblBefore'),
+        lblAfter: document.getElementById('lblAfter'),
+        imgBothFront: document.getElementById('imgBothFront'),
+        imgBothBack: document.getElementById('imgBothBack'),
+        imgSideOriginal: document.getElementById('imgSideOriginal'),
+        imgSideColor: document.getElementById('imgSideColor'),
+        selPrintLayout: document.getElementById('selPrintLayout'),
+        btnDownloadPng: document.getElementById('btnDownloadPng'),
+        btnDownloadJpg: document.getElementById('btnDownloadJpg'),
+        btnDownloadBoth: document.getElementById('btnDownloadBoth'),
+        btnDownloadPdf: document.getElementById('btnDownloadPdf'),
+        btnPrintNow: document.getElementById('btnPrintNow'),
+        manualCropModal: document.getElementById('manualCropModal'),
+        manualCropSideTag: document.getElementById('manualCropSideTag'),
+        manualCropCanvas: document.getElementById('manualCropCanvas'),
+        btnCloseManualCrop: document.getElementById('btnCloseManualCrop'),
+        btnCancelManualCrop: document.getElementById('btnCancelManualCrop'),
+        btnManualCropFull: document.getElementById('btnManualCropFull'),
+        btnManualCropReset: document.getElementById('btnManualCropReset'),
+        btnApplyManualCrop: document.getElementById('btnApplyManualCrop'),
+        pdfPassModal: document.getElementById('pdfPassModal'),
+        inpPdfPass: document.getElementById('inpPdfPass'),
+        pdfPassError: document.getElementById('pdfPassError'),
+        btnCancelPdfPass: document.getElementById('btnCancelPdfPass'),
+        btnSubmitPdfPass: document.getElementById('btnSubmitPdfPass'),
+        toastBox: document.getElementById('toastBox'),
+        toastText: document.getElementById('toastText'),
+        printMountRoot: document.getElementById('printMountRoot')
+      };
+
+      let toastTimer = null;
+      function showToast(msg) {
+        el.toastText.textContent = msg;
+        el.toastBox.classList.remove('opacity-0', 'translate-y-3');
+        el.toastBox.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.toastBox.classList.add('opacity-0', 'translate-y-3');
+          el.toastBox.classList.remove('opacity-100', 'translate-y-0');
+        }, 2800);
+      }
+
+      function clamp(v, min, max) {
+        return v < min ? min : v > max ? max : v;
+      }
+
+      // Richer, deeper 2.0 HD Tricolor + Guilloche Watermark Background Canvas
+      function create20TricolorTemplate(vibAmt) {
+        const bg = document.createElement('canvas');
+        bg.width = CR80_W;
+        bg.height = CR80_H;
+        const ctx = bg.getContext('2d');
+
+        // Rich Saffron-Orange -> Pure White -> Rich India Mint-Green gradient
+        const grad = ctx.createLinearGradient(0, 0, 0, CR80_H);
+        const sAlpha = clamp(0.76 + vibAmt * 0.24, 0.65, 1);
+        grad.addColorStop(0.0, `rgba(232, 126, 62, ${sAlpha})`);
+        grad.addColorStop(0.22, `rgba(244, 178, 130, ${sAlpha * 0.92})`);
+        grad.addColorStop(0.37, '#ffffff');
+        grad.addColorStop(0.66, '#ffffff');
+        grad.addColorStop(0.81, `rgba(160, 218, 184, ${sAlpha * 0.92})`);
+        grad.addColorStop(1.0, `rgba(94, 186, 134, ${sAlpha})`);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, CR80_W, CR80_H);
+
+        // Crisp Guilloche / Lotus Security Rosette Watermark in center
+        ctx.save();
+        const cx = CR80_W * 0.50;
+        const cy = CR80_H * 0.52;
+        ctx.translate(cx, cy);
+        ctx.strokeStyle = 'rgba(115, 102, 88, 0.15)';
+        ctx.lineWidth = 1.7;
+        for (let ring = 1; ring <= 14; ring++) {
+          ctx.beginPath();
+          const baseR = 32 + ring * 18;
+          const petals = 8;
+          for (let a = 0; a <= Math.PI * 2 + 0.05; a += 0.05) {
+            const wave = Math.sin(a * petals + ring * 0.35) * (6 + ring * 0.6);
+            const r = baseR + wave;
+            const px = Math.cos(a) * r * 1.15;
+            const py = Math.sin(a) * r * 0.95;
+            if (a === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Rich Saffron brushstroke ribbon behind "Government of India"
+        ctx.save();
+        ctx.fillStyle = `rgba(232, 105, 36, ${0.56 * vibAmt})`;
+        ctx.beginPath();
+        ctx.moveTo(CR80_W * 0.21, CR80_H * 0.042);
+        ctx.lineTo(CR80_W * 0.72, CR80_H * 0.036);
+        ctx.lineTo(CR80_W * 0.70, CR80_H * 0.115);
+        ctx.lineTo(CR80_W * 0.23, CR80_H * 0.112);
+        ctx.closePath();
+        ctx.fill();
+
+        // Deeper Green brushstroke ribbon right below it
+        ctx.fillStyle = `rgba(38, 152, 84, ${0.38 * vibAmt})`;
+        ctx.beginPath();
+        ctx.moveTo(CR80_W * 0.22, CR80_H * 0.12);
+        ctx.lineTo(CR80_W * 0.71, CR80_H * 0.118);
+        ctx.lineTo(CR80_W * 0.69, CR80_H * 0.185);
+        ctx.lineTo(CR80_W * 0.24, CR80_H * 0.182);
+        ctx.closePath();
+        ctx.fill();
+
+        // Very subtle backing behind top-right Aadhaar logo (no white haze)
+        const logoGrad = ctx.createRadialGradient(CR80_W * 0.875, CR80_H * 0.11, 8, CR80_W * 0.875, CR80_H * 0.11, 68);
+        logoGrad.addColorStop(0, 'rgba(255, 255, 255, 0.15)');
+        logoGrad.addColorStop(0.7, 'rgba(255, 255, 255, 0.05)');
+        logoGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = logoGrad;
+        ctx.beginPath();
+        ctx.arc(CR80_W * 0.875, CR80_H * 0.11, 88, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        return bg;
+      }
+
+      function buildRotatedCanvas(s) {
+        const img = s.rawImg;
+        const rot = ((s.rotation % 360) + 360) % 360;
+        const swap = rot === 90 || rot === 270;
+        const tmpW = swap ? img.naturalHeight || img.height : img.naturalWidth || img.width;
+        const tmpH = swap ? img.naturalWidth || img.width : img.naturalHeight || img.height;
+
+        const tmp = document.createElement('canvas');
+        tmp.width = tmpW;
+        tmp.height = tmpH;
+        const tctx = tmp.getContext('2d');
+        tctx.save();
+        tctx.translate(tmpW / 2, tmpH / 2);
+        tctx.rotate((rot * Math.PI) / 180);
+        tctx.drawImage(img, -(img.naturalWidth || img.width) / 2, -(img.naturalHeight || img.height) / 2);
+        tctx.restore();
+        return tmp;
+      }
+
+      function buildOriginalCanvas(sideKey) {
+        const s = state.sides[sideKey];
+        if (!s.rawImg) return null;
+
+        const tmp = buildRotatedCanvas(s);
+        const tmpW = tmp.width;
+        const tmpH = tmp.height;
+
+        let sx = 0, sy = 0, sw = tmpW, sh = tmpH;
+        if (s.manualCrop) {
+          sx = Math.round(clamp(s.manualCrop.x, 0, 0.98) * tmpW);
+          sy = Math.round(clamp(s.manualCrop.y, 0, 0.98) * tmpH);
+          sw = Math.max(10, Math.round(clamp(s.manualCrop.w, 0.02, 1 - s.manualCrop.x) * tmpW));
+          sh = Math.max(10, Math.round(clamp(s.manualCrop.h, 0.02, 1 - s.manualCrop.y) * tmpH));
+        } else if (s.autoTrim) {
+          const bounds = detectCardBounds(tmp);
+          sx = bounds.x;
+          sy = bounds.y;
+          sw = bounds.w;
+          sh = bounds.h;
+        }
+
+        const out = document.createElement('canvas');
+        out.width = CR80_W;
+        out.height = CR80_H;
+        const octx = out.getContext('2d');
+        octx.fillStyle = '#ffffff';
+        octx.fillRect(0, 0, CR80_W, CR80_H);
+        octx.imageSmoothingEnabled = true;
+        octx.imageSmoothingQuality = 'high';
+        octx.drawImage(tmp, sx, sy, sw, sh, 0, 0, CR80_W, CR80_H);
+
+        s.originalCanvas = out;
+        return out;
+      }
+
+      // Safe card bounds detector that preserves the left portrait/passport photo edge & card border
+      function detectCardBounds(canvas) {
+        const w = canvas.width;
+        const h = canvas.height;
+        const ctx = canvas.getContext('2d');
+        const data = ctx.getImageData(0, 0, w, h).data;
+        let minX = w, minY = h, maxX = 0, maxY = 0;
+        const step = Math.max(1, Math.floor(Math.min(w, h) / 420));
+        let found = false;
+
+        for (let y = 0; y < h; y += step) {
+          for (let x = 0; x < w; x += step) {
+            const idx = (y * w + x) * 4;
+            const r = data[idx], g = data[idx + 1], b = data[idx + 2];
+            const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+            const sat = Math.max(r, g, b) - Math.min(r, g, b);
+            // Include light skin tones, photo backgrounds, and card borders (lum < 244 or sat > 10)
+            if (lum < 244 || sat > 10) {
+              found = true;
+              if (x < minX) minX = x;
+              if (x > maxX) maxX = x;
+              if (y < minY) minY = y;
+              if (y > maxY) maxY = y;
+            }
+          }
+        }
+        if (!found || maxX - minX < w * 0.18 || maxY - minY < h * 0.18) {
+          return { x: 0, y: 0, w, h };
+        }
+        // Extra safety padding on left & all edges so portrait photo never clips
+        const padLeft = Math.round((maxX - minX) * 0.032);
+        const padRight = Math.round((maxX - minX) * 0.025);
+        const padY = Math.round((maxY - minY) * 0.025);
+        const rx = clamp(minX - padLeft, 0, w - 1);
+        const ry = clamp(minY - padY, 0, h - 1);
+        const rw = clamp(maxX - minX + padLeft + padRight, 10, w - rx);
+        const rh = clamp(maxY - minY + padY * 2, 10, h - ry);
+        return { x: rx, y: ry, w: rw, h: rh };
+      }
+
+      // Core 2.0 HD Rich Color Aadhaar Conversion Engine
+      function colorizeSide(sideKey) {
+        const s = state.sides[sideKey];
+        if (!s.rawImg) return;
+        const orig = buildOriginalCanvas(sideKey);
+        if (!orig) return;
+
+        const out = document.createElement('canvas');
+        out.width = CR80_W;
+        out.height = CR80_H;
+        const ctx = out.getContext('2d');
+        ctx.drawImage(orig, 0, 0);
+
+        const imgData = ctx.getImageData(0, 0, CR80_W, CR80_H);
+        const d = imgData.data;
+
+        const vibAmt = state.settings.vibrancy / 100;
+        const skinAmt = state.settings.skinTone / 100;
+        // Gentle paper-clean threshold so thin/small text is NEVER erased!
+        const whiteLevel = 248 - (state.settings.whiteness / 100) * 34; // 248..214
+        const textDarkness = 1.0 + (state.settings.sharpness / 100) * 0.65; // 1.0..1.65 gamma darken
+
+        let bgData = null;
+        if (state.tricolorBg) {
+          const bgCanvas = create20TricolorTemplate(vibAmt);
+          bgData = bgCanvas.getContext('2d').getImageData(0, 0, CR80_W, CR80_H).data;
+        }
+
+        const isFront = sideKey === 'front';
+
+        // Auto-detect exact horizontal divider line row between ny=0.84 and ny=0.93
+        let detectedLineY = -1;
+        let bestLineScore = 0;
+        const yStart = Math.round(CR80_H * 0.84);
+        const yEnd = Math.round(CR80_H * 0.93);
+        const xScanStart = Math.round(CR80_W * 0.08);
+        const xScanEnd = Math.round(CR80_W * 0.92);
+        const scanWidth = xScanEnd - xScanStart;
+        for (let sy = yStart; sy <= yEnd; sy++) {
+          let darkCount = 0;
+          for (let sx = xScanStart; sx < xScanEnd; sx++) {
+            const si = (sy * CR80_W + sx) * 4;
+            const slum = 0.299 * d[si] + 0.587 * d[si + 1] + 0.114 * d[si + 2];
+            if (slum < 155) darkCount++;
+          }
+          if (darkCount > scanWidth * 0.55 && darkCount > bestLineScore) {
+            bestLineScore = darkCount;
+            detectedLineY = sy;
+          }
+        }
+
+        for (let y = 0; y < CR80_H; y++) {
+          const ny = y / CR80_H;
+          for (let x = 0; x < CR80_W; x++) {
+            const nx = x / CR80_W;
+            const i = (y * CR80_W + x) * 4;
+
+            const r0 = d[i], g0 = d[i + 1], b0 = d[i + 2];
+            const lum = 0.299 * r0 + 0.587 * g0 + 0.114 * b0;
+            const sat = Math.max(r0, g0, b0) - Math.min(r0, g0, b0);
+
+            const inMainPhoto = isFront && nx >= 0.065 && nx <= 0.305 && ny >= 0.235 && ny <= 0.705;
+
+            // Text-preserving luminance curve: keeps text dark & crisp, only lifts true paper (>214)
+            let norm = lum / Math.max(180, whiteLevel);
+            norm = clamp(norm, 0, 1);
+            let enhanced = norm < 0.78
+              ? Math.pow(norm, textDarkness)
+              : norm;
+            enhanced = clamp(enhanced, 0, 1);
+
+            let R = enhanced * 255;
+            let G = enhanced * 255;
+            let B = enhanced * 255;
+
+            // Only treat as photo pixel if it's inside the actual portrait box AND not blank white margin!
+            const isBlankMargin = sat <= 14 && lum > 236;
+            if ((inMainPhoto && !isBlankMargin) || (sat > 18 && ny > 0.20 && ny < 0.75)) {
+              if (sat > 16) {
+                const boost = 1.0 + 0.22 * vibAmt;
+                const avg = (r0 + g0 + b0) / 3;
+                R = clamp(avg + (r0 - avg) * boost, 0, 255);
+                G = clamp(avg + (g0 - avg) * boost, 0, 255);
+                B = clamp(avg + (b0 - avg) * boost, 0, 255);
+                R = clamp((R - 128) * 1.08 + 126, 0, 255);
+                G = clamp((G - 128) * 1.08 + 126, 0, 255);
+                B = clamp((B - 128) * 1.08 + 126, 0, 255);
+              } else {
+                const pNorm = clamp(lum / 245, 0, 1);
+                R = pNorm * 255;
+                G = pNorm * 255;
+                B = pNorm * 255;
+                if (pNorm < 0.92 && pNorm > 0.10) {
+                  if (ny < 0.55) {
+                    const midW = Math.sin(pNorm * Math.PI);
+                    R = clamp(R + 46 * skinAmt * midW, 0, 255);
+                    G = clamp(G + 10 * skinAmt * midW, 0, 255);
+                    B = clamp(B - 30 * skinAmt * midW, 0, 255);
+                  } else {
+                    const clothW = Math.sin(pNorm * Math.PI) * 0.92;
+                    R = clamp(R - 28 * vibAmt * clothW, 0, 255);
+                    G = clamp(G + 6 * vibAmt * clothW, 0, 255);
+                    B = clamp(B + 38 * vibAmt * clothW, 0, 255);
+                  }
+                }
+              }
+            } else {
+              // Preserve & pop original header colors ("ভারত সরকার" Saffron & "Government of India" Green + Aadhaar logo)
+              const inHeaderBand = ny <= 0.205;
+              const inAadhaarLogo = nx >= 0.78 && nx <= 0.96 && ny >= 0.025 && ny <= 0.205;
+              if (inAadhaarLogo) {
+                if (lum < 195) {
+                  // Crisp, high-contrast Aadhaar sunburst & text
+                  const ink = clamp((195 - lum) / 145, 0.25, 1);
+                  if (sat > 14) {
+                    // Vivid, bright original logo colors without whitish haze
+                    const hBoost = 1.0 + 0.72 * vibAmt;
+                    const hAvg = (r0 + g0 + b0) / 3;
+                    R = clamp(hAvg + (r0 - hAvg) * hBoost + 14 * vibAmt, 0, 255);
+                    G = clamp(hAvg + (g0 - hAvg) * hBoost, 0, 255);
+                    B = clamp(hAvg + (b0 - hAvg) * hBoost - 16 * vibAmt, 0, 255);
+                  } else if (ny < 0.115) {
+                    // Upper sun rays -> Bright Vivid Saffron-Gold
+                    R = 250;
+                    G = clamp(152 - ink * 20, 0, 255);
+                    B = 6;
+                  } else {
+                    // Lower fingerprint arc & "आधार / AADHAAR" -> Bright Vivid Aadhaar Red
+                    R = 232;
+                    G = 18;
+                    B = 22;
+                  }
+                } else if (bgData) {
+                  R = (R * bgData[i]) / 255;
+                  G = (G * bgData[i + 1]) / 255;
+                  B = (B * bgData[i + 2]) / 255;
+                }
+              } else if (inHeaderBand && sat > 14) {
+                const hBoost = 1.0 + 0.38 * vibAmt;
+                const hAvg = (r0 + g0 + b0) / 3;
+                R = clamp(hAvg + (r0 - hAvg) * hBoost, 0, 255);
+                G = clamp(hAvg + (g0 - hAvg) * hBoost, 0, 255);
+                B = clamp(hAvg + (b0 - hAvg) * hBoost, 0, 255);
+                if (bgData && lum > 225) {
+                  R = (R * bgData[i]) / 255;
+                  G = (G * bgData[i + 1]) / 255;
+                  B = (B * bgData[i + 2]) / 255;
+                }
+              } else {
+                if (bgData) {
+                  const br = bgData[i], bgG = bgData[i + 1], bb = bgData[i + 2];
+                  R = (R * br) / 255;
+                  G = (G * bgG) / 255;
+                  B = (B * bb) / 255;
+                }
+              }
+
+              // Exact detected divider line -> colorize THAT exact line in Aadhaar Red!
+              const onDetectedLine = detectedLineY > 0 && Math.abs(y - detectedLineY) <= 1 && nx >= 0.035 && nx <= 0.965;
+              const onFallbackLine = detectedLineY < 0 && ny >= 0.890 && ny <= 0.902 && nx >= 0.035 && nx <= 0.965 && enhanced < 0.75;
+              if (onDetectedLine || onFallbackLine) {
+                const redMix = 0.94 * vibAmt;
+                R = clamp(R * (1 - redMix) + 215 * redMix, 0, 255);
+                G = clamp(G * (1 - redMix) + 22 * redMix, 0, 255);
+                B = clamp(B * (1 - redMix) + 22 * redMix, 0, 255);
+              }
+              if (isFront && ny >= 0.91 && ny <= 0.98 && nx >= 0.36 && nx <= 0.50 && enhanced < 0.65) {
+                const redMix = 0.90 * vibAmt;
+                R = clamp(R * (1 - redMix) + 205 * redMix, 0, 255);
+                G = clamp(G * (1 - redMix) + 20 * redMix, 0, 255);
+                B = clamp(B * (1 - redMix) + 20 * redMix, 0, 255);
+              }
+            }
+
+            d[i] = R;
+            d[i + 1] = G;
+            d[i + 2] = B;
+            d[i + 3] = 255;
+          }
+        }
+
+        ctx.putImageData(imgData, 0, 0);
+
+        if (state.hdOverlay) {
+          drawHdColorAccents(ctx, sideKey, vibAmt, detectedLineY);
+        }
+
+        s.colorCanvas = out;
+        s.isColorized = true;
+      }
+
+      function drawHdColorAccents(ctx, sideKey, vibAmt, detectedLineY) {
+        ctx.save();
+        ctx.globalAlpha = clamp(0.72 + vibAmt * 0.28, 0.65, 1);
+
+        const lineY = detectedLineY > 0 ? detectedLineY - 1 : Math.round(CR80_H * 0.895);
+        ctx.fillStyle = '#DC2626';
+        ctx.fillRect(Math.round(CR80_W * 0.035), lineY, Math.round(CR80_W * 0.93), 4);
+
+        ctx.restore();
+      }
+
+      // ============================================================
+      // MANUAL CROP INTERACTIVE EDITOR
+      // ============================================================
+      const cropEditor = {
+        srcCanvas: null,
+        rect: { x: 0.04, y: 0.04, w: 0.92, h: 0.92 }, // normalized 0..1
+        dragMode: null, // 'move' | 'nw' | 'ne' | 'sw' | 'se' | 'n' | 's' | 'w' | 'e' | 'new'
+        startPt: { x: 0, y: 0 },
+        startRect: null
+      };
+
+      function getNormalizedCropCoords(e) {
+        const bounds = el.manualCropCanvas.getBoundingClientRect();
+        if (!bounds.width || !bounds.height) return { x: 0, y: 0 };
+        return {
+          x: clamp((e.clientX - bounds.left) / bounds.width, 0, 1),
+          y: clamp((e.clientY - bounds.top) / bounds.height, 0, 1)
+        };
+      }
+
+      function hitTestCropHandle(pt, r) {
+        const cw = el.manualCropCanvas.getBoundingClientRect().width || 500;
+        const tol = 18 / cw;
+        const nearL = Math.abs(pt.x - r.x) <= tol;
+        const nearR = Math.abs(pt.x - (r.x + r.w)) <= tol;
+        const nearT = Math.abs(pt.y - r.y) <= tol;
+        const nearB = Math.abs(pt.y - (r.y + r.h)) <= tol;
+        const inX = pt.x >= r.x - tol && pt.x <= r.x + r.w + tol;
+        const inY = pt.y >= r.y - tol && pt.y <= r.y + r.h + tol;
+
+        if (nearT && nearL) return 'nw';
+        if (nearT && nearR) return 'ne';
+        if (nearB && nearL) return 'sw';
+        if (nearB && nearR) return 'se';
+        if (nearT && inX) return 'n';
+        if (nearB && inX) return 's';
+        if (nearL && inY) return 'w';
+        if (nearR && inY) return 'e';
+        if (pt.x > r.x && pt.x < r.x + r.w && pt.y > r.y && pt.y < r.y + r.h) return 'move';
+        return 'new';
+      }
+
+      function renderManualCropCanvas() {
+        const src = cropEditor.srcCanvas;
+        if (!src) return;
+        const c = el.manualCropCanvas;
+        c.width = src.width;
+        c.height = src.height;
+        const ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.drawImage(src, 0, 0);
+
+        const rx = Math.round(cropEditor.rect.x * c.width);
+        const ry = Math.round(cropEditor.rect.y * c.height);
+        const rw = Math.round(cropEditor.rect.w * c.width);
+        const rh = Math.round(cropEditor.rect.h * c.height);
+
+        // Darken outside selected area
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.52)';
+        ctx.fillRect(0, 0, c.width, ry);
+        ctx.fillRect(0, ry + rh, c.width, c.height - (ry + rh));
+        ctx.fillRect(0, ry, rx, rh);
+        ctx.fillRect(rx + rw, ry, c.width - (rx + rw), rh);
+
+        // Crisp orange crop border + rule-of-thirds guides
+        const lineW = Math.max(2, Math.round(Math.min(c.width, c.height) / 260));
+        ctx.strokeStyle = '#f97316';
+        ctx.lineWidth = lineW;
+        ctx.strokeRect(rx, ry, rw, rh);
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+        ctx.lineWidth = Math.max(1, Math.round(lineW * 0.5));
+        ctx.beginPath();
+        ctx.moveTo(rx + rw / 3, ry); ctx.lineTo(rx + rw / 3, ry + rh);
+        ctx.moveTo(rx + (rw * 2) / 3, ry); ctx.lineTo(rx + (rw * 2) / 3, ry + rh);
+        ctx.moveTo(rx, ry + rh / 3); ctx.lineTo(rx + rw, ry + rh / 3);
+        ctx.moveTo(rx, ry + (rh * 2) / 3); ctx.lineTo(rx + rw, ry + (rh * 2) / 3);
+        ctx.stroke();
+
+        // Corner & edge handles
+        const hs = Math.max(10, Math.round(Math.min(c.width, c.height) / 42));
+        const points = [
+          [rx, ry], [rx + rw / 2, ry], [rx + rw, ry],
+          [rx, ry + rh / 2], [rx + rw, ry + rh / 2],
+          [rx, ry + rh], [rx + rw / 2, ry + rh], [rx + rw, ry + rh]
+        ];
+        points.forEach(([px, py]) => {
+          ctx.fillStyle = '#ffffff';
+          ctx.strokeStyle = '#ea580c';
+          ctx.lineWidth = Math.max(2, Math.round(lineW * 0.9));
+          ctx.beginPath();
+          ctx.rect(px - hs / 2, py - hs / 2, hs, hs);
+          ctx.fill();
+          ctx.stroke();
+        });
+      }
+
+      function openManualCropModal() {
+        const s = state.sides[state.activeSide];
+        if (!s.rawImg) {
+          showToast('ম্যানুয়াল ক্রপ করার জন্য প্রথমে PDF বা ছবি আপলোড করুন।');
+          return;
+        }
+        const rotCanvas = buildRotatedCanvas(s);
+        cropEditor.srcCanvas = rotCanvas;
+        el.manualCropSideTag.textContent = state.activeSide.toUpperCase();
+
+        if (s.manualCrop) {
+          cropEditor.rect = { ...s.manualCrop };
+        } else if (s.autoTrim) {
+          const b = detectCardBounds(rotCanvas);
+          cropEditor.rect = {
+            x: b.x / rotCanvas.width,
+            y: b.y / rotCanvas.height,
+            w: b.w / rotCanvas.width,
+            h: b.h / rotCanvas.height
+          };
+        } else {
+          cropEditor.rect = { x: 0.03, y: 0.03, w: 0.94, h: 0.94 };
+        }
+
+        el.manualCropModal.classList.remove('hidden');
+        renderManualCropCanvas();
+      }
+
+      el.btnManualCrop.addEventListener('click', openManualCropModal);
+
+      el.manualCropCanvas.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        const pt = getNormalizedCropCoords(e);
+        cropEditor.dragMode = hitTestCropHandle(pt, cropEditor.rect);
+        cropEditor.startPt = pt;
+        cropEditor.startRect = { ...cropEditor.rect };
+        if (el.manualCropCanvas.setPointerCapture) {
+          el.manualCropCanvas.setPointerCapture(e.pointerId);
+        }
+      });
+
+      el.manualCropCanvas.addEventListener('pointermove', (e) => {
+        if (!cropEditor.dragMode || !cropEditor.startRect) return;
+        const pt = getNormalizedCropCoords(e);
+        const dx = pt.x - cropEditor.startPt.x;
+        const dy = pt.y - cropEditor.startPt.y;
+        const sr = cropEditor.startRect;
+        const minSize = 0.06;
+        let { x, y, w, h } = sr;
+
+        switch (cropEditor.dragMode) {
+          case 'move':
+            x = clamp(sr.x + dx, 0, 1 - sr.w);
+            y = clamp(sr.y + dy, 0, 1 - sr.h);
+            break;
+          case 'nw':
+            x = clamp(sr.x + dx, 0, sr.x + sr.w - minSize);
+            y = clamp(sr.y + dy, 0, sr.y + sr.h - minSize);
+            w = sr.x + sr.w - x;
+            h = sr.y + sr.h - y;
+            break;
+          case 'ne':
+            y = clamp(sr.y + dy, 0, sr.y + sr.h - minSize);
+            w = clamp(sr.w + dx, minSize, 1 - sr.x);
+            h = sr.y + sr.h - y;
+            break;
+          case 'sw':
+            x = clamp(sr.x + dx, 0, sr.x + sr.w - minSize);
+            w = sr.x + sr.w - x;
+            h = clamp(sr.h + dy, minSize, 1 - sr.y);
+            break;
+          case 'se':
+            w = clamp(sr.w + dx, minSize, 1 - sr.x);
+            h = clamp(sr.h + dy, minSize, 1 - sr.y);
+            break;
+          case 'n':
+            y = clamp(sr.y + dy, 0, sr.y + sr.h - minSize);
+            h = sr.y + sr.h - y;
+            break;
+          case 's':
+            h = clamp(sr.h + dy, minSize, 1 - sr.y);
+            break;
+          case 'w':
+            x = clamp(sr.x + dx, 0, sr.x + sr.w - minSize);
+            w = sr.x + sr.w - x;
+            break;
+          case 'e':
+            w = clamp(sr.w + dx, minSize, 1 - sr.x);
+            break;
+          case 'new': {
+            const nx1 = Math.min(cropEditor.startPt.x, pt.x);
+            const ny1 = Math.min(cropEditor.startPt.y, pt.y);
+            const nx2 = Math.max(cropEditor.startPt.x, pt.x);
+            const ny2 = Math.max(cropEditor.startPt.y, pt.y);
+            x = nx1;
+            y = ny1;
+            w = Math.max(minSize, Math.min(1 - nx1, nx2 - nx1));
+            h = Math.max(minSize, Math.min(1 - ny1, ny2 - ny1));
+            break;
+          }
+        }
+        cropEditor.rect = { x, y, w, h };
+        renderManualCropCanvas();
+      });
+
+      const endManualCropDrag = () => {
+        cropEditor.dragMode = null;
+      };
+      el.manualCropCanvas.addEventListener('pointerup', endManualCropDrag);
+      el.manualCropCanvas.addEventListener('pointercancel', endManualCropDrag);
+
+      el.btnManualCropFull.addEventListener('click', () => {
+        cropEditor.rect = { x: 0, y: 0, w: 1, h: 1 };
+        renderManualCropCanvas();
+      });
+
+      el.btnManualCropReset.addEventListener('click', () => {
+        const s = state.sides[state.activeSide];
+        s.manualCrop = null;
+        s.autoTrim = true;
+        if (s.rawImg) colorizeSide(state.activeSide);
+        renderUI();
+        el.manualCropModal.classList.add('hidden');
+        showToast('ম্যানুয়াল ক্রপ রিসেট করে অটো-ক্রপে ফেরত আনা হয়েছে।');
+      });
+
+      el.btnApplyManualCrop.addEventListener('click', () => {
+        const s = state.sides[state.activeSide];
+        s.manualCrop = { ...cropEditor.rect };
+        s.autoTrim = false;
+        if (s.rawImg) colorizeSide(state.activeSide);
+        renderUI();
+        el.manualCropModal.classList.add('hidden');
+        showToast('ম্যানুয়াল ক্রপ সফলভাবে অ্যাপ্লাই করা হয়েছে!');
+      });
+
+      const closeManualCropModal = () => {
+        el.manualCropModal.classList.add('hidden');
+      };
+      el.btnCloseManualCrop.addEventListener('click', closeManualCropModal);
+      el.btnCancelManualCrop.addEventListener('click', closeManualCropModal);
+
+      // PDF.js v3.11.174 Loader with multi-CDN + disableWorker fallback
+      let pdfJsPromise = null;
+      function ensurePdfJs() {
+        if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+        if (pdfJsPromise) return pdfJsPromise;
+
+        const cdns = [
+          {
+            lib: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+            worker: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'
+          },
+          {
+            lib: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
+            worker: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js'
+          }
+        ];
+
+        pdfJsPromise = new Promise((resolve, reject) => {
+          let idx = 0;
+          function tryNext() {
+            if (idx >= cdns.length) {
+              reject(new Error('PDF লাইব্রেরি লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।'));
+              return;
+            }
+            const c = cdns[idx++];
+            const sc = document.createElement('script');
+            sc.src = c.lib;
+            sc.onload = () => {
+              if (window.pdfjsLib) {
+                window.pdfjsLib.GlobalWorkerOptions.workerSrc = c.worker;
+                resolve(window.pdfjsLib);
+              } else {
+                tryNext();
+              }
+            };
+            sc.onerror = tryNext;
+            document.head.appendChild(sc);
+          }
+          tryNext();
+        });
+        return pdfJsPromise;
+      }
+
+      function askPdfPassword(isRetry) {
+        return new Promise((resolve) => {
+          el.pdfPassModal.classList.remove('hidden');
+          el.inpPdfPass.value = '';
+          if (isRetry) {
+            el.pdfPassError.textContent = 'পাসওয়ার্ড ভুল হয়েছে, আবার চেষ্টা করুন।';
+            el.pdfPassError.classList.remove('hidden');
+          } else {
+            el.pdfPassError.classList.add('hidden');
+          }
+          setTimeout(() => el.inpPdfPass.focus(), 50);
+
+          const cleanup = () => {
+            el.pdfPassModal.classList.add('hidden');
+            el.btnSubmitPdfPass.removeEventListener('click', onSubmit);
+            el.btnCancelPdfPass.removeEventListener('click', onCancel);
+            el.inpPdfPass.removeEventListener('keydown', onKey);
+          };
+          const onSubmit = () => {
+            const val = el.inpPdfPass.value.trim();
+            if (!val) return;
+            cleanup();
+            resolve(val);
+          };
+          const onCancel = () => {
+            cleanup();
+            resolve(null);
+          };
+          const onKey = (e) => {
+            if (e.key === 'Enter') onSubmit();
+            else if (e.key === 'Escape') onCancel();
+          };
+
+          el.btnSubmitPdfPass.addEventListener('click', onSubmit);
+          el.btnCancelPdfPass.addEventListener('click', onCancel);
+          el.inpPdfPass.addEventListener('keydown', onKey);
+        });
+      }
+
+      function canvasToImage(canvas) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.src = canvas.toDataURL('image/png');
+        });
+      }
+
+      async function renderPdfPageToCanvas(pdf, pageNum, scale) {
+        const page = await pdf.getPage(pageNum);
+        const vp = page.getViewport({ scale });
+        const c = document.createElement('canvas');
+        c.width = Math.round(vp.width);
+        c.height = Math.round(vp.height);
+        await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+        return c;
+      }
+
+      async function handlePdfFile(file) {
+        showToast('PDF প্রসেস হচ্ছে, একটু অপেক্ষা করুন...');
+        try {
+          const pdfjsLib = await ensurePdfJs();
+          const rawBuffer = await file.arrayBuffer();
+          const baseBytes = new Uint8Array(rawBuffer);
+
+          // Magic-byte %PDF check
+          if (baseBytes.length < 4 || String.fromCharCode(baseBytes[0], baseBytes[1], baseBytes[2], baseBytes[3]) !== '%PDF') {
+            showToast('এটি সঠিক PDF ফাইল নয়।');
+            return;
+          }
+
+          let password = '';
+          let pdfDoc = null;
+          let disableWorker = false;
+
+          for (let attempt = 0; attempt < 5; attempt++) {
+            try {
+              const copyBytes = new Uint8Array(baseBytes);
+              const task = pdfjsLib.getDocument({
+                data: copyBytes,
+                password: password || undefined,
+                disableWorker,
+                cMapUrl: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/cmaps/',
+                cMapPacked: true,
+                standardFontDataUrl: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/'
+              });
+              pdfDoc = await task.promise;
+              break;
+            } catch (err) {
+              if (err && err.name === 'PasswordException') {
+                const entered = await askPdfPassword(attempt > 0 && password !== '');
+                if (entered === null) {
+                  showToast('PDF আপলোড বাতিল করা হয়েছে।');
+                  return;
+                }
+                password = entered;
+              } else if (!disableWorker) {
+                disableWorker = true;
+              } else {
+                throw err;
+              }
+            }
+          }
+
+          if (!pdfDoc) return;
+
+          const p1Canvas = await renderPdfPageToCanvas(pdfDoc, 1, 3.5);
+
+          // Check if standard tall A4 e-Aadhaar sheet (bottom section contains Front & Back side by side)
+          if (p1Canvas.height > p1Canvas.width * 1.15 && pdfDoc.numPages === 1) {
+            // Generous vertical & horizontal bounds so left portrait/passport photo is NEVER cut off
+            const cropTop = Math.round(p1Canvas.height * 0.640);
+            const cropH = Math.round(p1Canvas.height * 0.335);
+            const frontW = Math.round(p1Canvas.width * 0.515);
+            const backStartX = Math.round(p1Canvas.width * 0.485);
+            const backW = p1Canvas.width - backStartX;
+
+            const frontCrop = document.createElement('canvas');
+            frontCrop.width = frontW;
+            frontCrop.height = cropH;
+            frontCrop.getContext('2d').drawImage(p1Canvas, 0, cropTop, frontW, cropH, 0, 0, frontW, cropH);
+
+            const backCrop = document.createElement('canvas');
+            backCrop.width = backW;
+            backCrop.height = cropH;
+            backCrop.getContext('2d').drawImage(p1Canvas, backStartX, cropTop, backW, cropH, 0, 0, backW, cropH);
+
+            const [fImg, bImg] = await Promise.all([canvasToImage(frontCrop), canvasToImage(backCrop)]);
+            state.sides.front.rawImg = fImg;
+            state.sides.front.rotation = 0;
+            state.sides.front.autoTrim = true;
+            state.sides.front.manualCrop = null;
+            state.sides.back.rawImg = bImg;
+            state.sides.back.rotation = 0;
+            state.sides.back.autoTrim = true;
+            state.sides.back.manualCrop = null;
+
+            colorizeSide('front');
+            colorizeSide('back');
+            state.viewMode = 'both';
+            renderUI();
+            showToast('e-Aadhaar PDF অটো-ক্রপ করে Front ও Back কালার করা হয়েছে!');
+          } else {
+            // Regular PDF: page 1 -> activeSide (or Front), page 2 (if present) -> Back
+            const fImg = await canvasToImage(p1Canvas);
+            if (pdfDoc.numPages >= 2) {
+              const p2Canvas = await renderPdfPageToCanvas(pdfDoc, 2, 3.5);
+              const bImg = await canvasToImage(p2Canvas);
+              state.sides.front.rawImg = fImg;
+              state.sides.front.rotation = 0;
+              state.sides.front.autoTrim = true;
+              state.sides.front.manualCrop = null;
+              state.sides.back.rawImg = bImg;
+              state.sides.back.rotation = 0;
+              state.sides.back.autoTrim = true;
+              state.sides.back.manualCrop = null;
+              colorizeSide('front');
+              colorizeSide('back');
+              state.viewMode = 'both';
+              renderUI();
+              showToast('PDF-এর ২টি পেজ অটো-ক্রপ করে কালার করা হয়েছে!');
+            } else {
+              const s = state.sides[state.activeSide];
+              s.rawImg = fImg;
+              s.rotation = 0;
+              s.autoTrim = true;
+              s.manualCrop = null;
+              colorizeSide(state.activeSide);
+              renderUI();
+              showToast('PDF অটো-ক্রপ করে কালার করা হয়েছে!');
+            }
+          }
+        } catch (err) {
+          showToast('PDF লোড করতে সমস্যা হয়েছে: ' + (err && err.message ? err.message : 'অজানা ত্রুটি'));
+        }
+      }
+
+      // Synthetic Sample B&W Aadhaar (Front & Back)
+      function generateSampleAadhaar() {
+        const makeCanvasImg = (drawFn) => new Promise((resolve) => {
+          const c = document.createElement('canvas');
+          c.width = CR80_W;
+          c.height = CR80_H;
+          const ctx = c.getContext('2d');
+          drawFn(ctx);
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.src = c.toDataURL('image/png');
+        });
+
+        const drawNoise = (ctx) => {
+          ctx.fillStyle = '#e5e5e5';
+          ctx.fillRect(0, 0, CR80_W, CR80_H);
+          ctx.fillStyle = 'rgba(0,0,0,0.025)';
+          for (let i = 0; i < 1400; i++) {
+            ctx.fillRect(Math.random() * CR80_W, Math.random() * CR80_H, 2, 2);
+          }
+        };
+
+        const drawQR = (ctx, x, y, size) => {
+          ctx.fillStyle = '#f5f5f5';
+          ctx.fillRect(x, y, size, size);
+          ctx.fillStyle = '#1f1f1f';
+          const cells = 19;
+          const cs = size / cells;
+          for (let r = 0; r < cells; r++) {
+            for (let c = 0; c < cells; c++) {
+              const inCorner = (r < 6 && c < 6) || (r < 6 && c >= cells - 6) || (r >= cells - 6 && c < 6);
+              if (inCorner) {
+                const border = r === 0 || r === 5 || c === 0 || c === 5 || c === cells - 1 || c === cells - 6 || r === cells - 1 || r === cells - 6;
+                const inner = (r >= 2 && r <= 3 && c >= 2 && c <= 3) || (r >= 2 && r <= 3 && c >= cells - 4 && c <= cells - 3) || (r >= cells - 4 && r <= cells - 3 && c >= 2 && c <= 3);
+                if (border || inner) ctx.fillRect(x + c * cs, y + r * cs, cs, cs);
+              } else if ((r * 11 + c * 7) % 3 === 0) {
+                ctx.fillRect(x + c * cs, y + r * cs, cs - 0.5, cs - 0.5);
+              }
+            }
+          }
+        };
+
+        const frontP = makeCanvasImg((ctx) => {
+          drawNoise(ctx);
+          ctx.fillStyle = '#111111';
+          ctx.font = 'bold 25px sans-serif';
+          ctx.fillText('भारत सरकार', 385, 52);
+          ctx.font = 'bold 23px sans-serif';
+          ctx.fillText('Government of India', 345, 92);
+
+          ctx.fillStyle = '#333333';
+          ctx.beginPath();
+          ctx.arc(98, 70, 30, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#e5e5e5';
+          ctx.font = 'bold 12px sans-serif';
+          ctx.fillText('सत्यमेव', 76, 74);
+
+          ctx.strokeStyle = '#222222';
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.arc(885, 65, 28, Math.PI, 0);
+          ctx.stroke();
+          ctx.fillStyle = '#222222';
+          ctx.font = 'bold 17px sans-serif';
+          ctx.fillText('आधार', 862, 102);
+
+          ctx.fillStyle = '#d4d4d4';
+          ctx.fillRect(68, 152, 224, 286);
+          ctx.strokeStyle = '#666666';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(68, 152, 224, 286);
+
+          ctx.fillStyle = '#8a8a8a';
+          ctx.beginPath();
+          ctx.arc(180, 250, 50, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#262626';
+          ctx.beginPath();
+          ctx.arc(180, 230, 52, Math.PI, 0);
+          ctx.fill();
+          ctx.fillStyle = '#555555';
+          ctx.beginPath();
+          ctx.moveTo(96, 438);
+          ctx.quadraticCurveTo(180, 318, 264, 438);
+          ctx.fill();
+
+          ctx.fillStyle = '#181818';
+          ctx.font = 'bold 24px sans-serif';
+          ctx.fillText('রাহুল দাস / Rahul Das', 320, 200);
+          ctx.font = 'bold 20px sans-serif';
+          ctx.fillText('DOB: 01/01/2000', 320, 244);
+          ctx.fillText('Male / পুরুষ', 320, 282);
+          ctx.fillText('Mobile: 9876543210', 320, 320);
+
+          ctx.font = 'bold 42px monospace';
+          ctx.fillText('9876 5432 1098', 320, 480);
+          ctx.font = 'bold 19px monospace';
+          ctx.fillText('VID : 9199 6703 0485 0017', 350, 515);
+
+          ctx.fillStyle = '#222222';
+          ctx.fillRect(35, 545, CR80_W - 70, 3);
+          ctx.font = 'bold 28px sans-serif';
+          ctx.fillText('मेरा आधार, मेरी पहचान', 345, 598);
+        });
+
+        const backP = makeCanvasImg((ctx) => {
+          drawNoise(ctx);
+          ctx.fillStyle = '#111111';
+          ctx.font = 'bold 24px sans-serif';
+          ctx.fillText('भारतीय विशिष्ट पहचान प्राधिकरण', 250, 54);
+          ctx.font = 'bold 21px sans-serif';
+          ctx.fillText('Unique Identification Authority of India', 250, 92);
+
+          ctx.fillStyle = '#333333';
+          ctx.beginPath();
+          ctx.arc(98, 70, 30, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = '#222222';
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.arc(885, 65, 28, Math.PI, 0);
+          ctx.stroke();
+          ctx.fillStyle = '#222222';
+          ctx.font = 'bold 16px sans-serif';
+          ctx.fillText('AADHAAR', 842, 102);
+
+          ctx.font = 'bold 21px sans-serif';
+          ctx.fillText('Address:', 70, 195);
+          ctx.font = '20px sans-serif';
+          ctx.fillText('S/O: Susanta Das, Vill - Serpur,', 70, 232);
+          ctx.fillText('Post - Serpur, West Bengal - 721101', 70, 266);
+
+          ctx.font = 'bold 40px monospace';
+          ctx.fillText('9876 5432 1098', 295, 480);
+          ctx.font = 'bold 19px monospace';
+          ctx.fillText('VID : 9199 6703 0485 0017', 330, 515);
+
+          drawQR(ctx, 680, 170, 270);
+
+          ctx.fillStyle = '#222222';
+          ctx.fillRect(35, 545, CR80_W - 70, 3);
+          ctx.font = 'bold 21px sans-serif';
+          ctx.fillText('1947    |    help@uidai.gov.in    |    www.uidai.gov.in', 180, 598);
+        });
+
+        Promise.all([frontP, backP]).then(([fImg, bImg]) => {
+          state.sides.front.rawImg = fImg;
+          state.sides.front.rotation = 0;
+          state.sides.front.autoTrim = false;
+          state.sides.front.manualCrop = null;
+          state.sides.back.rawImg = bImg;
+          state.sides.back.rotation = 0;
+          state.sides.back.autoTrim = false;
+          state.sides.back.manualCrop = null;
+
+          colorizeSide('front');
+          colorizeSide('back');
+          state.viewMode = 'both';
+          renderUI();
+          showToast('গাঢ় 2.0 HD কালার স্যাম্পল তৈরি হয়েছে!');
+        });
+      }
+
+      function renderUI() {
+        const s = state.sides[state.activeSide];
+
+        if (state.activeSide === 'front') {
+          el.tabFront.className = 'py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer bg-white text-emerald-700 shadow-sm';
+          el.tabBack.className = 'py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:text-slate-900';
+          el.uploadTitle.textContent = 'আধার PDF বা সামনের (FRONT) ছবি আপলোড করুন';
+        } else {
+          el.tabBack.className = 'py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer bg-white text-indigo-700 shadow-sm';
+          el.tabFront.className = 'py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:text-slate-900';
+          el.uploadTitle.textContent = 'আধার PDF বা পিছনের (BACK) ছবি আপলোড করুন';
+        }
+
+        // Auto-crop button visual indicator
+        if (s.autoTrim && !s.manualCrop) {
+          el.btnAutoTrim.textContent = '✂️ অটো ক্রপ: ON';
+          el.btnAutoTrim.className = 'px-2.5 py-1.5 rounded-lg border border-orange-400 bg-orange-50 text-orange-700 text-xs font-bold cursor-pointer transition';
+        } else {
+          el.btnAutoTrim.textContent = '✂️ অটো ক্রপ: OFF';
+          el.btnAutoTrim.className = 'px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer transition';
+        }
+
+        // Manual crop button active state
+        if (s.manualCrop) {
+          el.btnManualCrop.textContent = '📐 ম্যানুয়াল ক্রপ ✓';
+          el.btnManualCrop.className = 'px-2.5 py-1.5 rounded-lg border-2 border-indigo-500 bg-indigo-100 text-indigo-800 text-xs font-extrabold cursor-pointer transition';
+        } else {
+          el.btnManualCrop.textContent = '📐 ম্যানুয়াল ক্রপ';
+          el.btnManualCrop.className = 'px-2.5 py-1.5 rounded-lg border border-indigo-300 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold cursor-pointer transition';
+        }
+
+        el.badgeFront.className = 'ml-1 inline-block w-2 h-2 rounded-full ' + (state.sides.front.rawImg ? 'bg-emerald-500' : 'bg-slate-300');
+        el.badgeBack.className = 'ml-1 inline-block w-2 h-2 rounded-full ' + (state.sides.back.rawImg ? 'bg-indigo-500' : 'bg-slate-300');
+
+        el.valWhiteness.textContent = state.settings.whiteness + '%';
+        el.valSharpness.textContent = state.settings.sharpness + '%';
+        el.valSkinTone.textContent = state.settings.skinTone + '%';
+        el.valVibrancy.textContent = state.settings.vibrancy + '%';
+
+        const viewBtnActive = 'px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-sm cursor-pointer';
+        const viewBtnIdle = 'px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 cursor-pointer';
+        el.viewSlider.className = state.viewMode === 'slider' ? viewBtnActive : viewBtnIdle;
+        el.viewColorOnly.className = state.viewMode === 'color' ? viewBtnActive : viewBtnIdle;
+        el.viewBothCards.className = state.viewMode === 'both' ? viewBtnActive : viewBtnIdle;
+        el.viewSideBySide.className = state.viewMode === 'sidebyside' ? viewBtnActive : viewBtnIdle;
+
+        const hasAny = state.sides.front.rawImg || state.sides.back.rawImg;
+        if (!hasAny || (state.viewMode !== 'both' && !s.rawImg)) {
+          el.emptyPreview.classList.remove('hidden');
+          el.compareBox.classList.add('hidden');
+          el.bothCardsBox.classList.add('hidden');
+          el.sideBySideBox.classList.add('hidden');
+          el.statusBadge.textContent = 'অপেক্ষমাণ';
+          el.statusBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600';
+          return;
+        }
+
+        el.emptyPreview.classList.add('hidden');
+
+        if (state.viewMode === 'both') {
+          el.compareBox.classList.add('hidden');
+          el.sideBySideBox.classList.add('hidden');
+          el.bothCardsBox.classList.remove('hidden');
+
+          const fC = state.sides.front.colorCanvas || state.sides.front.originalCanvas;
+          const bC = state.sides.back.colorCanvas || state.sides.back.originalCanvas;
+          el.imgBothFront.src = fC ? fC.toDataURL('image/png') : '';
+          el.imgBothBack.src = bC ? bC.toDataURL('image/png') : '';
+          el.statusBadge.textContent = '2.0 HD প্রিন্ট রেডি';
+          el.statusBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700';
+          return;
+        }
+
+        if (!s.originalCanvas) buildOriginalCanvas(state.activeSide);
+
+        el.canvasOriginal.width = CR80_W;
+        el.canvasOriginal.height = CR80_H;
+        el.canvasOriginal.getContext('2d').drawImage(s.originalCanvas, 0, 0);
+
+        el.canvasColor.width = CR80_W;
+        el.canvasColor.height = CR80_H;
+        const targetCanvas = s.isColorized && s.colorCanvas ? s.colorCanvas : s.originalCanvas;
+        el.canvasColor.getContext('2d').drawImage(targetCanvas, 0, 0);
+
+        if (s.isColorized) {
+          el.statusBadge.textContent = '2.0 HD কালার সম্পন্ন';
+          el.statusBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700';
+        } else {
+          el.statusBadge.textContent = 'সাদা-কালো লোডেড';
+          el.statusBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800';
+        }
+
+        el.bothCardsBox.classList.add('hidden');
+        if (state.viewMode === 'sidebyside') {
+          el.compareBox.classList.add('hidden');
+          el.sideBySideBox.classList.remove('hidden');
+          el.imgSideOriginal.src = s.originalCanvas.toDataURL('image/png');
+          el.imgSideColor.src = targetCanvas.toDataURL('image/png');
+        } else {
+          el.sideBySideBox.classList.add('hidden');
+          el.compareBox.classList.remove('hidden');
+          if (state.viewMode === 'color') {
+            el.beforeOverlay.style.clipPath = 'inset(0 100% 0 0)';
+            el.compareHandle.classList.add('hidden');
+            el.lblBefore.classList.add('hidden');
+          } else {
+            el.compareHandle.classList.remove('hidden');
+            el.lblBefore.classList.remove('hidden');
+            updateSliderPosition(state.sliderPct);
+          }
+        }
+      }
+
+      function updateSliderPosition(pct) {
+        state.sliderPct = clamp(pct, 0, 100);
+        el.beforeOverlay.style.clipPath = `inset(0 ${100 - state.sliderPct}% 0 0)`;
+        el.compareHandle.style.left = `${state.sliderPct}%`;
+      }
+
+      function handleUploadedFile(file) {
+        if (!file) return;
+        const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+        if (isPdf) {
+          handlePdfFile(file);
+          return;
+        }
+        if (!file.type.startsWith('image/')) {
+          showToast('দয়া করে একটি সঠিক PDF বা ছবি (JPG/PNG) নির্বাচন করুন।');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const s = state.sides[state.activeSide];
+            s.rawImg = img;
+            s.rotation = 0;
+            s.autoTrim = true; // Auto-Crop ON by default!
+            s.manualCrop = null;
+            colorizeSide(state.activeSide);
+            renderUI();
+            showToast('ছবি অটো-ক্রপ করে গাঢ় কালার করা হয়েছে!');
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // Pure-JS 1-Page A4 PDF Generator
+      function exportPureJsPdf(frontCanvas, backCanvas) {
+        const pageW = 595.28;
+        const pageH = 841.89;
+        const cardW = 242.65;
+        const cardH = 153.07;
+        const gap = 24;
+
+        const items = [];
+        if (frontCanvas) items.push(frontCanvas);
+        if (backCanvas) items.push(backCanvas);
+        if (!items.length) return;
+
+        function dataUrlToBytes(dataUrl) {
+          const b64 = dataUrl.split(',')[1];
+          const bin = atob(b64);
+          const arr = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+          return arr;
+        }
+
+        const chunks = [];
+        const offsets = [];
+        let len = 0;
+        const pushStr = (str) => {
+          const enc = new TextEncoder().encode(str);
+          chunks.push(enc);
+          len += enc.length;
+        };
+        const pushBytes = (bytes) => {
+          chunks.push(bytes);
+          len += bytes.length;
+        };
+
+        pushStr('%PDF-1.4\n');
+        const startObj = (id) => {
+          offsets[id] = len;
+          pushStr(`${id} 0 obj\n`);
+        };
+
+        startObj(1);
+        pushStr('<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+        startObj(2);
+        pushStr('<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+
+        let xObjDict = '';
+        let contentStream = '';
+        const totalW = items.length === 2 ? cardW * 2 + gap : cardW;
+        const startX = (pageW - totalW) / 2;
+        const yPos = pageH - 60 - cardH;
+
+        items.forEach((c, idx) => {
+          const objId = 5 + idx;
+          const xPos = startX + idx * (cardW + gap);
+          xObjDict += `/Im${idx} ${objId} 0 R `;
+          contentStream += `q ${cardW.toFixed(2)} 0 0 ${cardH.toFixed(2)} ${xPos.toFixed(2)} ${yPos.toFixed(2)} cm /Im${idx} Do Q\n`;
+        });
+
+        startObj(3);
+        pushStr(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /XObject << ${xObjDict}>> >> /Contents 4 0 R >>\nendobj\n`);
+        startObj(4);
+        pushStr(`<< /Length ${contentStream.length} >>\nstream\n${contentStream}endstream\nendobj\n`);
+
+        items.forEach((c, idx) => {
+          const objId = 5 + idx;
+          const jpgBytes = dataUrlToBytes(c.toDataURL('image/jpeg', 0.96));
+          startObj(objId);
+          pushStr(`<< /Type /XObject /Subtype /Image /Width ${c.width} /Height ${c.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpgBytes.length} >>\nstream\n`);
+          pushBytes(jpgBytes);
+          pushStr('\nendstream\nendobj\n');
+        });
+
+        const xrefStart = len;
+        const totalObjs = 5 + items.length;
+        pushStr(`xref\n0 ${totalObjs}\n0000000000 65535 f \n`);
+        for (let i = 1; i < totalObjs; i++) {
+          pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+        }
+        pushStr(`trailer\n<< /Size ${totalObjs} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
+
+        const blob = new Blob(chunks, { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = '2.0_HD_Color_Aadhaar_CR80.pdf';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+      }
+
+      // Event Listeners
+      el.fileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          handleUploadedFile(e.target.files[0]);
+          e.target.value = '';
+        }
+      });
+
+      el.dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        el.dropZone.classList.add('border-orange-500', 'bg-orange-50');
+      });
+      el.dropZone.addEventListener('dragleave', () => {
+        el.dropZone.classList.remove('border-orange-500', 'bg-orange-50');
+      });
+      el.dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        el.dropZone.classList.remove('border-orange-500', 'bg-orange-50');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleUploadedFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      window.addEventListener('paste', (e) => {
+        const items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        for (let i = 0; i < items.length; i++) {
+          if (items[i].type.startsWith('image/')) {
+            const blob = items[i].getAsFile();
+            if (blob) handleUploadedFile(blob);
+            break;
+          }
+        }
+      });
+
+      el.tabFront.addEventListener('click', () => {
+        state.activeSide = 'front';
+        if (state.viewMode === 'both') state.viewMode = 'slider';
+        renderUI();
+      });
+      el.tabBack.addEventListener('click', () => {
+        state.activeSide = 'back';
+        if (state.viewMode === 'both') state.viewMode = 'slider';
+        renderUI();
+      });
+
+      el.btnLoadSample.addEventListener('click', generateSampleAadhaar);
+      el.btnEmptySample.addEventListener('click', generateSampleAadhaar);
+
+      el.btnResetAll.addEventListener('click', () => {
+        state.sides.front = { rawImg: null, rotation: 0, autoTrim: true, manualCrop: null, isColorized: false, originalCanvas: null, colorCanvas: null };
+        state.sides.back = { rawImg: null, rotation: 0, autoTrim: true, manualCrop: null, isColorized: false, originalCanvas: null, colorCanvas: null };
+        renderUI();
+        showToast('সবকিছু রিসেট করা হয়েছে।');
+      });
+
+      el.btnRotateLeft.addEventListener('click', () => {
+        const s = state.sides[state.activeSide];
+        if (!s.rawImg) return showToast('প্রথমে একটি PDF বা ছবি আপলোড করুন।');
+        s.rotation -= 90;
+        s.manualCrop = null;
+        colorizeSide(state.activeSide);
+        renderUI();
+      });
+
+      el.btnRotateRight.addEventListener('click', () => {
+        const s = state.sides[state.activeSide];
+        if (!s.rawImg) return showToast('প্রথমে একটি PDF বা ছবি আপলোড করুন।');
+        s.rotation += 90;
+        s.manualCrop = null;
+        colorizeSide(state.activeSide);
+        renderUI();
+      });
+
+      el.btnAutoTrim.addEventListener('click', () => {
+        const s = state.sides[state.activeSide];
+        s.autoTrim = !s.autoTrim;
+        if (s.autoTrim) s.manualCrop = null;
+        if (s.rawImg) colorizeSide(state.activeSide);
+        renderUI();
+        showToast(s.autoTrim ? 'অটো-ক্রপ চালু করা হয়েছে!' : 'অটো-ক্রপ বন্ধ করা হয়েছে।');
+      });
+
+      el.btnOneClickColor.addEventListener('click', () => {
+        const hasAny = state.sides.front.rawImg || state.sides.back.rawImg;
+        if (!hasAny) {
+          showToast('প্রথমে আধার PDF বা ছবি আপলোড করুন বা স্যাম্পল টেস্ট করুন।');
+          return;
+        }
+        if (state.sides.front.rawImg) colorizeSide('front');
+        if (state.sides.back.rawImg) colorizeSide('back');
+        renderUI();
+        showToast('এক ক্লিকে গাঢ় 2.0 HD কালার আধার তৈরি হয়ে গেছে!');
+      });
+
+      el.chkTricolorBg.addEventListener('change', (e) => {
+        state.tricolorBg = e.target.checked;
+        if (state.sides.front.rawImg) colorizeSide('front');
+        if (state.sides.back.rawImg) colorizeSide('back');
+        renderUI();
+      });
+
+      el.chkHdOverlay.addEventListener('change', (e) => {
+        state.hdOverlay = e.target.checked;
+        if (state.sides.front.rawImg) colorizeSide('front');
+        if (state.sides.back.rawImg) colorizeSide('back');
+        renderUI();
+      });
+
+      function bindSlider(input, key) {
+        input.addEventListener('input', () => {
+          state.settings[key] = parseInt(input.value, 10);
+          if (state.sides.front.rawImg) colorizeSide('front');
+          if (state.sides.back.rawImg) colorizeSide('back');
+          renderUI();
+        });
+      }
+      bindSlider(el.rngWhiteness, 'whiteness');
+      bindSlider(el.rngSharpness, 'sharpness');
+      bindSlider(el.rngSkinTone, 'skinTone');
+      bindSlider(el.rngVibrancy, 'vibrancy');
+
+      function applyPreset(name) {
+        const p = PRESETS[name];
+        if (!p) return;
+        state.settings = { ...p };
+        el.rngWhiteness.value = p.whiteness;
+        el.rngSharpness.value = p.sharpness;
+        el.rngSkinTone.value = p.skinTone;
+        el.rngVibrancy.value = p.vibrancy;
+
+        document.querySelectorAll('.preset-btn').forEach((btn) => {
+          if (btn.dataset.preset === name) {
+            btn.className = 'preset-btn py-2 px-2 rounded-xl border-2 border-orange-500 bg-orange-50 text-orange-700 text-xs font-bold cursor-pointer transition';
+          } else {
+            btn.className = 'preset-btn py-2 px-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold cursor-pointer transition';
+          }
+        });
+
+        if (state.sides.front.rawImg) colorizeSide('front');
+        if (state.sides.back.rawImg) colorizeSide('back');
+        renderUI();
+      }
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+      });
+      el.btnResetSliders.addEventListener('click', () => applyPreset('standard'));
+
+      el.viewSlider.addEventListener('click', () => { state.viewMode = 'slider'; renderUI(); });
+      el.viewColorOnly.addEventListener('click', () => { state.viewMode = 'color'; renderUI(); });
+      el.viewBothCards.addEventListener('click', () => { state.viewMode = 'both'; renderUI(); });
+      el.viewSideBySide.addEventListener('click', () => { state.viewMode = 'sidebyside'; renderUI(); });
+
+      el.selPrintLayout.addEventListener('change', (e) => {
+        state.printLayout = e.target.value;
+      });
+
+      let dragging = false;
+      function moveCompare(clientX) {
+        const rect = el.compareBox.getBoundingClientRect();
+        if (!rect.width) return;
+        const pct = ((clientX - rect.left) / rect.width) * 100;
+        updateSliderPosition(pct);
+      }
+      el.compareBox.addEventListener('pointerdown', (e) => {
+        if (state.viewMode !== 'slider') return;
+        dragging = true;
+        moveCompare(e.clientX);
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (dragging) moveCompare(e.clientX);
+      });
+      window.addEventListener('pointerup', () => { dragging = false; });
+
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.rel = 'noopener';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+      }
+
+      function canvasDownload(canvas, mime, quality, filename) {
+        if (canvas.toBlob) {
+          canvas.toBlob((blob) => {
+            if (blob) {
+              downloadBlob(blob, filename);
+            } else {
+              const dataUrl = canvas.toDataURL(mime, quality);
+              const bin = atob(dataUrl.split(',')[1]);
+              const arr = new Uint8Array(bin.length);
+              for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+              downloadBlob(new Blob([arr], { type: mime }), filename);
+            }
+          }, mime, quality);
+        } else {
+          const dataUrl = canvas.toDataURL(mime, quality);
+          const bin = atob(dataUrl.split(',')[1]);
+          const arr = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+          downloadBlob(new Blob([arr], { type: mime }), filename);
+        }
+      }
+
+      el.btnDownloadPng.addEventListener('click', () => {
+        const s = state.sides[state.activeSide];
+        if (!s.rawImg) return showToast('ডাউনলোড করার জন্য প্রথমে ছবি বা PDF লোড করুন।');
+        const c = s.colorCanvas || s.originalCanvas;
+        canvasDownload(c, 'image/png', 1.0, `2.0_HD_Color_Aadhaar_${state.activeSide}.png`);
+        showToast('PNG ফাইল ডাউনলোড শুরু হয়েছে!');
+      });
+
+      el.btnDownloadJpg.addEventListener('click', () => {
+        const s = state.sides[state.activeSide];
+        if (!s.rawImg) return showToast('ডাউনলোড করার জন্য প্রথমে ছবি বা PDF লোড করুন।');
+        const c = s.colorCanvas || s.originalCanvas;
+        canvasDownload(c, 'image/jpeg', 0.96, `2.0_HD_Color_Aadhaar_${state.activeSide}.jpg`);
+        showToast('JPG ফাইল ডাউনলোড শুরু হয়েছে!');
+      });
+
+      el.btnDownloadBoth.addEventListener('click', () => {
+        const f = state.sides.front;
+        const b = state.sides.back;
+        if (!f.rawImg && !b.rawImg) return showToast('অন্তত একটি দিকের ছবি আপলোড করুন।');
+
+        const sheet = document.createElement('canvas');
+        const pad = 40;
+        sheet.width = CR80_W * 2 + pad * 3;
+        sheet.height = CR80_H + pad * 2;
+        const sctx = sheet.getContext('2d');
+        sctx.fillStyle = '#ffffff';
+        sctx.fillRect(0, 0, sheet.width, sheet.height);
+
+        if (f.rawImg) {
+          sctx.drawImage(f.colorCanvas || f.originalCanvas, pad, pad);
+          sctx.strokeStyle = '#cbd5e1';
+          sctx.lineWidth = 2;
+          sctx.strokeRect(pad, pad, CR80_W, CR80_H);
+        }
+        if (b.rawImg) {
+          sctx.drawImage(b.colorCanvas || b.originalCanvas, pad * 2 + CR80_W, pad);
+          sctx.strokeStyle = '#cbd5e1';
+          sctx.lineWidth = 2;
+          sctx.strokeRect(pad * 2 + CR80_W, pad, CR80_W, CR80_H);
+        }
+        canvasDownload(sheet, 'image/png', 1.0, '2.0_HD_Color_Aadhaar_Front_Back_CR80.png');
+        showToast('Front + Back একসাথে ডাউনলোড হচ্ছে!');
+      });
+
+      el.btnDownloadPdf.addEventListener('click', () => {
+        const f = state.sides.front;
+        const b = state.sides.back;
+        if (!f.rawImg && !b.rawImg) return showToast('PDF সেভ করার জন্য প্রথমে ছবি বা PDF লোড করুন।');
+        exportPureJsPdf(
+          f.rawImg ? (f.colorCanvas || f.originalCanvas) : null,
+          b.rawImg ? (b.colorCanvas || b.originalCanvas) : null
+        );
+        showToast('CR80 সাইজের HD PDF ডাউনলোড শুরু হয়েছে!');
+      });
+
+      el.btnPrintNow.addEventListener('click', async () => {
+        const f = state.sides.front;
+        const b = state.sides.back;
+        if (!f.rawImg && !b.rawImg) {
+          showToast('প্রিন্ট করার জন্য প্রথমে ছবি বা PDF লোড করুন।');
+          return;
+        }
+        el.printMountRoot.innerHTML = '';
+        const wrap = document.createElement('div');
+        if (state.printLayout === '4x6') wrap.className = 'print-sheet-4x6';
+        else if (state.printLayout === 'pvc') wrap.className = 'print-sheet-pvc';
+        else wrap.className = 'print-sheet-a4';
+
+        const imgsToDecode = [];
+        [f, b].forEach((sideObj) => {
+          if (sideObj.rawImg) {
+            const imgEl = document.createElement('img');
+            imgEl.className = 'print-card-cr80';
+            imgEl.src = (sideObj.colorCanvas || sideObj.originalCanvas).toDataURL('image/png');
+            wrap.appendChild(imgEl);
+            imgsToDecode.push(imgEl.decode().catch(() => {}));
+          }
+        });
+
+        el.printMountRoot.appendChild(wrap);
+        await Promise.all(imgsToDecode);
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        window.print();
+      });
+
+
+      // ============================================================
+      // PAYMENT MODE ENGINE (Per-Page Charge, UPI QR, LocalStorage)
+      // ============================================================
+      const PAY_STORAGE_KEY = 'aadhaar_studio_payment_v1';
+      const defaultPayConfig = {
+        enabled: true,
+        rate: 2,
+        rule: 'per_page', // 'per_page' | 'per_job'
+        shopName: 'CSC Tools Suvhankar Ss',
+        upiId: '',
+        customQrDataUrl: '',
+        adminPin: '',
+        history: []
+      };
+
+      function loadPayConfig() {
+        try {
+          const raw = localStorage.getItem(PAY_STORAGE_KEY);
+          if (!raw) return { ...defaultPayConfig, history: [] };
+          const parsed = JSON.parse(raw);
+          return {
+            ...defaultPayConfig,
+            ...parsed,
+            rate: Number.isFinite(Number(parsed.rate)) ? Math.max(0, Number(parsed.rate)) : 2,
+            history: Array.isArray(parsed.history) ? parsed.history : []
+          };
+        } catch (e) {
+          return { ...defaultPayConfig, history: [] };
+        }
+      }
+
+      function savePayConfig() {
+        try {
+          localStorage.setItem(PAY_STORAGE_KEY, JSON.stringify(payConfig));
+        } catch (e) {
+          // Ignore storage quota errors
+        }
+      }
+
+      let payConfig = loadPayConfig();
+      const payRuntime = {
+        unlocked: false,
+        adminSessionUnlocked: false,
+        pendingAction: null
+      };
+
+      const payEl = {
+        btnPaymentSettings: document.getElementById('btnPaymentSettings'),
+        hdrPayBadge: document.getElementById('hdrPayBadge'),
+        payStatusStrip: document.getElementById('payStatusStrip'),
+        payStripIcon: document.getElementById('payStripIcon'),
+        payStripText: document.getElementById('payStripText'),
+        payLockBadge: document.getElementById('payLockBadge'),
+        btnQuickOpenPaySettings: document.getElementById('btnQuickOpenPaySettings'),
+        paymentModal: document.getElementById('paymentModal'),
+        btnClosePayModal: document.getElementById('btnClosePayModal'),
+        btnCancelPayModal: document.getElementById('btnCancelPayModal'),
+        btnOpenSettingsFromPay: document.getElementById('btnOpenSettingsFromPay'),
+        payModalActionLabel: document.getElementById('payModalActionLabel'),
+        payModalBreakdown: document.getElementById('payModalBreakdown'),
+        payModalTotal: document.getElementById('payModalTotal'),
+        payModalShopName: document.getElementById('payModalShopName'),
+        upiQrCanvas: document.getElementById('upiQrCanvas'),
+        customQrPreviewImg: document.getElementById('customQrPreviewImg'),
+        payModalUpiText: document.getElementById('payModalUpiText'),
+        payModalUpiHint: document.getElementById('payModalUpiHint'),
+        btnCopyUpi: document.getElementById('btnCopyUpi'),
+        btnOpenUpiApp: document.getElementById('btnOpenUpiApp'),
+        chkAutoPrintAfterPay: document.getElementById('chkAutoPrintAfterPay'),
+        btnConfirmPayment: document.getElementById('btnConfirmPayment'),
+        paymentSettingsModal: document.getElementById('paymentSettingsModal'),
+        btnCloseSettingsModal: document.getElementById('btnCloseSettingsModal'),
+        adminPinGate: document.getElementById('adminPinGate'),
+        inpAdminPinCheck: document.getElementById('inpAdminPinCheck'),
+        adminPinError: document.getElementById('adminPinError'),
+        btnUnlockAdminPin: document.getElementById('btnUnlockAdminPin'),
+        adminSettingsBody: document.getElementById('adminSettingsBody'),
+        chkPayEnabled: document.getElementById('chkPayEnabled'),
+        inpPayRate: document.getElementById('inpPayRate'),
+        selPayRule: document.getElementById('selPayRule'),
+        inpPayShopName: document.getElementById('inpPayShopName'),
+        inpPayUpiId: document.getElementById('inpPayUpiId'),
+        inpCustomQrFile: document.getElementById('inpCustomQrFile'),
+        btnRemoveCustomQr: document.getElementById('btnRemoveCustomQr'),
+        inpAdminPinSet: document.getElementById('inpAdminPinSet'),
+        payStatsSummary: document.getElementById('payStatsSummary'),
+        btnClearPayHistory: document.getElementById('btnClearPayHistory'),
+        btnSavePaySettings: document.getElementById('btnSavePaySettings')
+      };
+
+      function formatRupee(n) {
+        const val = Number(n) || 0;
+        return Number.isInteger(val) ? '₹' + val : '₹' + val.toFixed(2);
+      }
+
+      // Compact Pure-JS QR Matrix Generator (Byte mode, Version 1..10, ECC L)
+      const MiniQR = (function () {
+        const EXP = new Uint8Array(512);
+        const LOG = new Uint8Array(256);
+        let x = 1;
+        for (let i = 0; i < 255; i++) {
+          EXP[i] = x;
+          LOG[x] = i;
+          x = (x << 1) ^ (x & 128 ? 0x11d : 0);
+        }
+        for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+        function gfMul(a, b) {
+          return a === 0 || b === 0 ? 0 : EXP[LOG[a] + LOG[b]];
+        }
+
+        function rsGenPoly(deg) {
+          let poly = [1];
+          for (let i = 0; i < deg; i++) {
+            const next = new Array(poly.length + 1).fill(0);
+            const factor = EXP[i];
+            for (let j = 0; j < poly.length; j++) {
+              next[j] ^= poly[j];
+              next[j + 1] ^= gfMul(poly[j], factor);
+            }
+            poly = next;
+          }
+          return poly;
+        }
+
+        function rsEncode(data, ecLen) {
+          const gen = rsGenPoly(ecLen);
+          const res = new Uint8Array(data.length + ecLen);
+          res.set(data);
+          for (let i = 0; i < data.length; i++) {
+            const coef = res[i];
+            if (coef !== 0) {
+              for (let j = 0; j < gen.length; j++) {
+                res[i + j] ^= gfMul(gen[j], coef);
+              }
+            }
+          }
+          return res.slice(data.length);
+        }
+
+        const VER_TABLE = [
+          [1, 19, 7, 1],
+          [2, 34, 10, 1],
+          [3, 55, 15, 1],
+          [4, 80, 20, 1],
+          [5, 108, 26, 1],
+          [6, 136, 18, 2],
+          [7, 156, 20, 2],
+          [8, 194, 24, 2]
+        ];
+        const ALIGN_POS = {
+          1: [], 2: [6, 18], 3: [6, 22], 4: [6, 26],
+          5: [6, 30], 6: [6, 34], 7: [6, 22, 38], 8: [6, 24, 42]
+        };
+
+        function encode(text) {
+          const bytes = new TextEncoder().encode(text);
+          let chosen = null;
+          for (const row of VER_TABLE) {
+            const hdrBytes = row[0] < 10 ? 2 : 3;
+            if (bytes.length + hdrBytes <= row[1]) {
+              chosen = row;
+              break;
+            }
+          }
+          if (!chosen) chosen = VER_TABLE[VER_TABLE.length - 1];
+          const [ver, totalData, ecLen, numBlocks] = chosen;
+          const size = ver * 4 + 17;
+
+          const bits = [];
+          const pushBits = (val, len) => {
+            for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+          };
+          pushBits(4, 4);
+          pushBits(Math.min(bytes.length, totalData - 2), 8);
+          for (let i = 0; i < Math.min(bytes.length, totalData - 2); i++) {
+            pushBits(bytes[i], 8);
+          }
+          const maxBits = totalData * 8;
+          for (let i = 0; i < 4 && bits.length < maxBits; i++) bits.push(0);
+          while (bits.length % 8 !== 0) bits.push(0);
+          const padBytes = [0xec, 0x11];
+          let pIdx = 0;
+          while (bits.length < maxBits) {
+            pushBits(padBytes[pIdx % 2], 8);
+            pIdx++;
+          }
+
+          const dataBytes = new Uint8Array(totalData);
+          for (let i = 0; i < totalData; i++) {
+            let b = 0;
+            for (let j = 0; j < 8; j++) b = (b << 1) | bits[i * 8 + j];
+            dataBytes[i] = b;
+          }
+
+          const blockSize = Math.floor(totalData / numBlocks);
+          const extra = totalData % numBlocks;
+          const dBlocks = [];
+          const eBlocks = [];
+          let offset = 0;
+          for (let b = 0; b < numBlocks; b++) {
+            const len = blockSize + (b >= numBlocks - extra ? 1 : 0);
+            const slice = dataBytes.slice(offset, offset + len);
+            offset += len;
+            dBlocks.push(slice);
+            eBlocks.push(rsEncode(slice, ecLen));
+          }
+
+          const finalBytes = [];
+          const maxD = Math.max(...dBlocks.map((b) => b.length));
+          for (let i = 0; i < maxD; i++) {
+            for (let b = 0; b < numBlocks; b++) {
+              if (i < dBlocks[b].length) finalBytes.push(dBlocks[b][i]);
+            }
+          }
+          for (let i = 0; i < ecLen; i++) {
+            for (let b = 0; b < numBlocks; b++) finalBytes.push(eBlocks[b][i]);
+          }
+
+          const mat = Array.from({ length: size }, () => new Int8Array(size).fill(-1));
+          const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+
+          function setFunc(r, c, v) {
+            if (r >= 0 && r < size && c >= 0 && c < size) {
+              mat[r][c] = v ? 1 : 0;
+              isFunc[r][c] = 1;
+            }
+          }
+
+          function drawFinder(r0, c0) {
+            for (let r = -1; r <= 7; r++) {
+              for (let c = -1; c <= 7; c++) {
+                const rr = r0 + r, cc = c0 + c;
+                if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+                const on = (r >= 0 && r <= 6 && (c === 0 || c === 6)) ||
+                           (c >= 0 && c <= 6 && (r === 0 || r === 6)) ||
+                           (r >= 2 && r <= 4 && c >= 2 && c <= 4);
+                setFunc(rr, cc, on);
+              }
+            }
+          }
+
+          drawFinder(0, 0);
+          drawFinder(0, size - 7);
+          drawFinder(size - 7, 0);
+
+          const ap = ALIGN_POS[ver] || [];
+          for (const ar of ap) {
+            for (const ac of ap) {
+              if ((ar === 6 && ac === 6) || (ar === 6 && ac === size - 7) || (ar === size - 7 && ac === 6)) continue;
+              for (let r = -2; r <= 2; r++) {
+                for (let c = -2; c <= 2; c++) {
+                  const on = Math.max(Math.abs(r), Math.abs(c)) === 2 || (r === 0 && c === 0);
+                  setFunc(ar + r, ac + c, on);
+                }
+              }
+            }
+          }
+
+          for (let i = 8; i < size - 8; i++) {
+            setFunc(6, i, i % 2 === 0);
+            setFunc(i, 6, i % 2 === 0);
+          }
+          setFunc(size - 8, 8, 1);
+
+          for (let i = 0; i < 9; i++) {
+            if (i !== 6) {
+              isFunc[8][i] = 1;
+              isFunc[i][8] = 1;
+            }
+          }
+          for (let i = 0; i < 8; i++) {
+            isFunc[8][size - 1 - i] = 1;
+            isFunc[size - 1 - i][8] = 1;
+          }
+          if (ver >= 7) {
+            for (let i = 0; i < 6; i++) {
+              for (let j = 0; j < 3; j++) {
+                isFunc[size - 11 + j][i] = 1;
+                isFunc[i][size - 11 + j] = 1;
+              }
+            }
+          }
+
+          const allBits = [];
+          for (const byte of finalBytes) {
+            for (let i = 7; i >= 0; i--) allBits.push((byte >> i) & 1);
+          }
+          let bitIdx = 0;
+          let up = true;
+          for (let col = size - 1; col > 0; col -= 2) {
+            if (col === 6) col--;
+            for (let rowOff = 0; rowOff < size; rowOff++) {
+              const r = up ? size - 1 - rowOff : rowOff;
+              for (let dc = 0; dc < 2; dc++) {
+                const c = col - dc;
+                if (!isFunc[r][c]) {
+                  const bit = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
+                  mat[r][c] = bit ^ (((r + c) % 2 === 0) ? 1 : 0);
+                }
+              }
+            }
+            up = !up;
+          }
+
+          const fmt = 0x77c4;
+          for (let i = 0; i <= 5; i++) {
+            const v = (fmt >> (14 - i)) & 1;
+            mat[8][i] = v;
+            mat[size - 1 - i][8] = v;
+          }
+          mat[8][7] = (fmt >> 8) & 1;
+          mat[8][8] = (fmt >> 7) & 1;
+          mat[7][8] = (fmt >> 6) & 1;
+          for (let i = 0; i < 6; i++) mat[5 - i][8] = (fmt >> (5 - i)) & 1;
+          for (let i = 0; i < 8; i++) mat[8][size - 8 + i] = (fmt >> (7 - i)) & 1;
+
+          if (ver >= 7) {
+            const VER_INFO = { 7: 0x07c94, 8: 0x085bc };
+            const vi = VER_INFO[ver] || 0;
+            for (let i = 0; i < 18; i++) {
+              const v = (vi >> i) & 1;
+              const a = Math.floor(i / 3), b = i % 3;
+              mat[a][size - 11 + b] = v;
+              mat[size - 11 + b][a] = v;
+            }
+          }
+
+          return mat;
+        }
+
+        function drawToCanvas(canvas, text) {
+          const mat = encode(text);
+          const n = mat.length;
+          const ctx = canvas.getContext('2d');
+          const w = canvas.width;
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, w);
+          const quiet = 2;
+          const cell = w / (n + quiet * 2);
+          ctx.fillStyle = '#0f172a';
+          for (let r = 0; r < n; r++) {
+            for (let c = 0; c < n; c++) {
+              if (mat[r][c] === 1) {
+                ctx.fillRect(
+                  Math.floor((c + quiet) * cell),
+                  Math.floor((r + quiet) * cell),
+                  Math.ceil(cell),
+                  Math.ceil(cell)
+                );
+              }
+            }
+          }
+        }
+
+        return { drawToCanvas };
+      })();
+
+      function updatePaymentUI() {
+        const rateText = formatRupee(payConfig.rate);
+        if (payConfig.enabled) {
+          payEl.hdrPayBadge.textContent = payConfig.rule === 'per_page' ? `${rateText}/পেজ` : rateText;
+          payEl.hdrPayBadge.className = 'px-1.5 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-extrabold';
+          payEl.payStatusStrip.classList.remove('hidden');
+
+          const ruleLabel = payConfig.rule === 'per_page' ? 'পার পেজ' : 'প্রতি কার্ড সেট';
+          payEl.payStripText.textContent = `পেমেন্ট মোড চালু • চার্জ: ${rateText} (${ruleLabel})`;
+
+          if (payRuntime.unlocked) {
+            payEl.payStatusStrip.className = 'rounded-xl border border-emerald-200 bg-emerald-50/80 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs';
+            payEl.payStripIcon.textContent = '✅';
+            payEl.payStripText.className = 'font-bold text-emerald-900 truncate';
+            payEl.payLockBadge.textContent = 'পেমেন্ট সম্পন্ন (আনলকড)';
+            payEl.payLockBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-200 text-emerald-900';
+          } else {
+            payEl.payStatusStrip.className = 'rounded-xl border border-amber-200 bg-amber-50/80 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs';
+            payEl.payStripIcon.textContent = '💳';
+            payEl.payStripText.className = 'font-bold text-amber-900 truncate';
+            payEl.payLockBadge.textContent = 'পেমেন্ট বাকি';
+            payEl.payLockBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-200/80 text-amber-900';
+          }
+        } else {
+          payEl.hdrPayBadge.textContent = 'ফ্রি';
+          payEl.hdrPayBadge.className = 'px-1.5 py-0.5 rounded-md bg-slate-600 text-white text-[10px] font-extrabold';
+          payEl.payStatusStrip.className = 'rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs';
+          payEl.payStripIcon.textContent = '🆓';
+          payEl.payStripText.textContent = 'পেমেন্ট মোড বন্ধ (ফ্রি ডাউনলোড ও প্রিন্ট)';
+          payEl.payStripText.className = 'font-bold text-slate-700 truncate';
+          payEl.payLockBadge.textContent = 'ফ্রি মোড';
+          payEl.payLockBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-200 text-slate-700';
+        }
+      }
+
+      function resetPaymentUnlockForNewCard() {
+        payRuntime.unlocked = false;
+        updatePaymentUI();
+      }
+
+      function computeBill(actionType) {
+        const fLoaded = !!state.sides.front.rawImg;
+        const bLoaded = !!state.sides.back.rawImg;
+        let pages = 1;
+        if (payConfig.rule === 'per_page') {
+          if (actionType === 'both' || actionType === 'pdf' || actionType === 'print') {
+            pages = Math.max(1, (fLoaded ? 1 : 0) + (bLoaded ? 1 : 0));
+          } else {
+            pages = 1;
+          }
+        }
+        const total = Math.round(pages * payConfig.rate * 100) / 100;
+        return { pages, total };
+      }
+
+      const ACTION_LABELS = {
+        png: 'PNG ডাউনলোড',
+        jpg: 'JPG ডাউনলোড',
+        both: 'Front + Back একসাথে ডাউনলোড',
+        pdf: 'HD PDF সেভ',
+        print: 'প্রিন্ট করা'
+      };
+
+      function preparePrintMountSync() {
+        const f = state.sides.front;
+        const b = state.sides.back;
+        if (!f.rawImg && !b.rawImg) return false;
+        el.printMountRoot.innerHTML = '';
+        const wrap = document.createElement('div');
+        if (state.printLayout === '4x6') wrap.className = 'print-sheet-4x6';
+        else if (state.printLayout === 'pvc') wrap.className = 'print-sheet-pvc';
+        else wrap.className = 'print-sheet-a4';
+
+        [f, b].forEach((sideObj) => {
+          if (sideObj.rawImg) {
+            const imgEl = document.createElement('img');
+            imgEl.className = 'print-card-cr80';
+            imgEl.src = (sideObj.colorCanvas || sideObj.originalCanvas).toDataURL('image/png');
+            wrap.appendChild(imgEl);
+            if (imgEl.decode) imgEl.decode().catch(() => {});
+          }
+        });
+        el.printMountRoot.appendChild(wrap);
+        return true;
+      }
+
+      function openPaymentCheckout(actionType, executeFn) {
+        if (!payConfig.enabled || payRuntime.unlocked || payConfig.rate <= 0) {
+          executeFn();
+          return;
+        }
+        preparePrintMountSync();
+        const bill = computeBill(actionType);
+        payRuntime.pendingAction = { actionType, executeFn, bill };
+
+        payEl.payModalActionLabel.textContent = ACTION_LABELS[actionType] || 'ডাউনলোড / প্রিন্ট';
+        payEl.payModalBreakdown.textContent = payConfig.rule === 'per_page'
+          ? `${bill.pages} পেজ × ${formatRupee(payConfig.rate)}`
+          : `ফিক্সড সেট × ${formatRupee(payConfig.rate)}`;
+        payEl.payModalTotal.textContent = formatRupee(bill.total);
+        payEl.payModalShopName.textContent = payConfig.shopName || 'CSC Tools Suvhankar Ss';
+
+        const upi = (payConfig.upiId || '').trim();
+        const pa = upi || 'demo@upi';
+        const pn = encodeURIComponent(payConfig.shopName || 'CSC Tools');
+        const tn = encodeURIComponent('Aadhaar Print Charge');
+        const upiUri = `upi://pay?pa=${encodeURIComponent(pa)}&pn=${pn}&am=${bill.total}&cu=INR&tn=${tn}`;
+
+        payEl.payModalUpiText.textContent = upi || 'সেট করা নেই (ডেমো)';
+        payEl.payModalUpiHint.classList.toggle('hidden', !!upi || !!payConfig.customQrDataUrl);
+        payEl.btnOpenUpiApp.href = upiUri;
+
+        if (payConfig.customQrDataUrl) {
+          payEl.upiQrCanvas.classList.add('hidden');
+          payEl.customQrPreviewImg.src = payConfig.customQrDataUrl;
+          payEl.customQrPreviewImg.classList.remove('hidden');
+        } else {
+          payEl.customQrPreviewImg.classList.add('hidden');
+          payEl.upiQrCanvas.classList.remove('hidden');
+          MiniQR.drawToCanvas(payEl.upiQrCanvas, upiUri);
+        }
+
+        payEl.paymentModal.classList.remove('hidden');
+      }
+
+      function interceptButtonForPayment(btnEl, actionType, checkReadyFn) {
+        btnEl.addEventListener('click', (e) => {
+          if (!payConfig.enabled || payRuntime.unlocked || payConfig.rate <= 0) return;
+          if (!checkReadyFn()) return;
+
+          e.stopImmediatePropagation();
+          e.preventDefault();
+          openPaymentCheckout(actionType, () => {
+            payRuntime.unlocked = true;
+            updatePaymentUI();
+            btnEl.click();
+          });
+        }, true);
+      }
+
+      interceptButtonForPayment(el.btnDownloadPng, 'png', () => !!state.sides[state.activeSide].rawImg);
+      interceptButtonForPayment(el.btnDownloadJpg, 'jpg', () => !!state.sides[state.activeSide].rawImg);
+      interceptButtonForPayment(el.btnDownloadBoth, 'both', () => !!(state.sides.front.rawImg || state.sides.back.rawImg));
+      interceptButtonForPayment(el.btnDownloadPdf, 'pdf', () => !!(state.sides.front.rawImg || state.sides.back.rawImg));
+      interceptButtonForPayment(el.btnPrintNow, 'print', () => !!(state.sides.front.rawImg || state.sides.back.rawImg));
+
+      el.fileInput.addEventListener('change', resetPaymentUnlockForNewCard, true);
+      el.dropZone.addEventListener('drop', resetPaymentUnlockForNewCard, true);
+      el.btnLoadSample.addEventListener('click', resetPaymentUnlockForNewCard, true);
+      el.btnEmptySample.addEventListener('click', resetPaymentUnlockForNewCard, true);
+      el.btnResetAll.addEventListener('click', resetPaymentUnlockForNewCard, true);
+
+      payEl.btnConfirmPayment.addEventListener('click', () => {
+        const pending = payRuntime.pendingAction;
+        const autoPrint = payEl.chkAutoPrintAfterPay ? payEl.chkAutoPrintAfterPay.checked : true;
+        payRuntime.unlocked = true;
+        payRuntime.pendingAction = null;
+        payEl.paymentModal.classList.add('hidden');
+
+        if (pending && pending.bill) {
+          payConfig.history.push({
+            ts: Date.now(),
+            action: pending.actionType,
+            amount: pending.bill.total
+          });
+          if (payConfig.history.length > 200) payConfig.history = payConfig.history.slice(-200);
+          savePayConfig();
+        }
+        updatePaymentUI();
+        showToast('পেমেন্ট সফল! প্রিন্ট অপশন ওপেন হচ্ছে...');
+
+        if (pending && pending.actionType === 'print') {
+          preparePrintMountSync();
+          window.print();
+        } else {
+          if (pending && typeof pending.executeFn === 'function') {
+            pending.executeFn();
+          }
+          if (autoPrint && preparePrintMountSync()) {
+            window.print();
+          }
+        }
+      });
+
+      const closePayModal = () => {
+        payEl.paymentModal.classList.add('hidden');
+        payRuntime.pendingAction = null;
+      };
+      payEl.btnClosePayModal.addEventListener('click', closePayModal);
+      payEl.btnCancelPayModal.addEventListener('click', closePayModal);
+
+      payEl.btnCopyUpi.addEventListener('click', () => {
+        const upi = (payConfig.upiId || '').trim();
+        if (!upi) return showToast('আগে সেটিংস থেকে UPI ID সেট করুন।');
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(upi).then(() => showToast('UPI ID কপি হয়েছে: ' + upi));
+        }
+      });
+
+      function refreshQuickRateButtons(val) {
+        document.querySelectorAll('.quick-rate-btn').forEach((b) => {
+          const r = Number(b.dataset.rate);
+          if (r === Number(val)) {
+            b.className = 'quick-rate-btn py-2 rounded-lg border-2 border-orange-500 bg-orange-50 font-extrabold text-orange-700 cursor-pointer';
+          } else {
+            b.className = 'quick-rate-btn py-2 rounded-lg border border-slate-200 bg-white hover:bg-orange-50 font-extrabold text-slate-700 cursor-pointer';
+          }
+        });
+      }
+
+      function refreshPayStats() {
+        const count = payConfig.history.length;
+        const total = payConfig.history.reduce((sum, h) => sum + (Number(h.amount) || 0), 0);
+        payEl.payStatsSummary.textContent = `মোট পেমেন্ট: ${count}টি • মোট আয়: ${formatRupee(total)}`;
+      }
+
+      function populateSettingsForm() {
+        payEl.chkPayEnabled.checked = !!payConfig.enabled;
+        payEl.inpPayRate.value = payConfig.rate;
+        payEl.selPayRule.value = payConfig.rule || 'per_page';
+        payEl.inpPayShopName.value = payConfig.shopName || '';
+        payEl.inpPayUpiId.value = payConfig.upiId || '';
+        payEl.inpAdminPinSet.value = payConfig.adminPin || '';
+        payEl.btnRemoveCustomQr.classList.toggle('hidden', !payConfig.customQrDataUrl);
+        refreshQuickRateButtons(payConfig.rate);
+        refreshPayStats();
+      }
+
+      function openPaymentSettings() {
+        if (payConfig.adminPin && !payRuntime.adminSessionUnlocked) {
+          payEl.adminPinGate.classList.remove('hidden');
+          payEl.adminSettingsBody.classList.add('hidden');
+          payEl.inpAdminPinCheck.value = '';
+          payEl.adminPinError.classList.add('hidden');
+        } else {
+          payEl.adminPinGate.classList.add('hidden');
+          payEl.adminSettingsBody.classList.remove('hidden');
+          populateSettingsForm();
+        }
+        payEl.paymentSettingsModal.classList.remove('hidden');
+      }
+
+      payEl.btnPaymentSettings.addEventListener('click', openPaymentSettings);
+      payEl.btnQuickOpenPaySettings.addEventListener('click', openPaymentSettings);
+      payEl.btnOpenSettingsFromPay.addEventListener('click', () => {
+        closePayModal();
+        openPaymentSettings();
+      });
+      payEl.btnCloseSettingsModal.addEventListener('click', () => {
+        payEl.paymentSettingsModal.classList.add('hidden');
+      });
+
+      payEl.btnUnlockAdminPin.addEventListener('click', () => {
+        if (payEl.inpAdminPinCheck.value.trim() === payConfig.adminPin) {
+          payRuntime.adminSessionUnlocked = true;
+          payEl.adminPinGate.classList.add('hidden');
+          payEl.adminSettingsBody.classList.remove('hidden');
+          populateSettingsForm();
+        } else {
+          payEl.adminPinError.textContent = 'পিন ভুল হয়েছে, আবার চেষ্টা করুন।';
+          payEl.adminPinError.classList.remove('hidden');
+        }
+      });
+
+      document.querySelectorAll('.quick-rate-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const r = Number(btn.dataset.rate);
+          payEl.inpPayRate.value = r;
+          refreshQuickRateButtons(r);
+        });
+      });
+
+      payEl.inpPayRate.addEventListener('input', () => {
+        refreshQuickRateButtons(payEl.inpPayRate.value);
+      });
+
+      payEl.inpCustomQrFile.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement('canvas');
+            const maxDim = 320;
+            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+            c.width = Math.round(img.width * scale);
+            c.height = Math.round(img.height * scale);
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            payConfig.customQrDataUrl = c.toDataURL('image/jpeg', 0.85);
+            payEl.btnRemoveCustomQr.classList.remove('hidden');
+            showToast('কাস্টম QR ছবি লোড হয়েছে! সেভ বাটনে ক্লিক করুন।');
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      payEl.btnRemoveCustomQr.addEventListener('click', () => {
+        payConfig.customQrDataUrl = '';
+        payEl.inpCustomQrFile.value = '';
+        payEl.btnRemoveCustomQr.classList.add('hidden');
+        showToast('কাস্টম QR ছবি সরানো হয়েছে।');
+      });
+
+      payEl.btnClearPayHistory.addEventListener('click', () => {
+        payConfig.history = [];
+        savePayConfig();
+        refreshPayStats();
+        showToast('পেমেন্ট হিসাব ক্লিয়ার করা হয়েছে।');
+      });
+
+      payEl.btnSavePaySettings.addEventListener('click', () => {
+        const rateNum = parseFloat(payEl.inpPayRate.value);
+        payConfig.enabled = payEl.chkPayEnabled.checked;
+        payConfig.rate = Number.isFinite(rateNum) && rateNum >= 0 ? rateNum : 2;
+        payConfig.rule = payEl.selPayRule.value;
+        payConfig.shopName = payEl.inpPayShopName.value.trim() || 'CSC Tools Suvhankar Ss';
+        payConfig.upiId = payEl.inpPayUpiId.value.trim();
+        payConfig.adminPin = payEl.inpAdminPinSet.value.trim();
+        savePayConfig();
+        updatePaymentUI();
+        payEl.paymentSettingsModal.classList.add('hidden');
+        showToast(`সেটিংস সেভ হয়েছে! চার্জ: ${formatRupee(payConfig.rate)}`);
+      });
+
+      updatePaymentUI();
+      renderUI();
+    })();
+  </script>
+</body>
+</html>
